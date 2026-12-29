@@ -1,19 +1,45 @@
 // Todo el contenido editable de la portada está aquí.
 export const sitio = {
   nombre: 'Alejandro Martí',
-  titulo: 'Alejandro Martí, emprendedor y CEO de Votum Labs',
+  titulo: 'Alejandro Martí, consultor y conferenciante de emprendimiento y finanzas',
   descripcion:
-    'Alejandro Martí es CEO y cofundador del laboratorio biotecnológico Votum Labs, y cofundador de RUMM e Il Marchigiano. Murcia, España.',
+    'Consultoría para empresas y emprendedores, y conferencias sobre emprendimiento, finanzas e inversión. Alejandro Martí es CEO y cofundador de Votum Labs.',
   email: 'info@votumlabs.com', // Buzón corporativo. Cambiar si prefiere uno personal.
   linkedin: 'https://es.linkedin.com/in/alejandrommarti',
 };
 
 export const menu = [
+  ['consultoria', 'Consultoría'],
+  ['charlas', 'Charlas'],
   ['empresas', 'Empresas'],
   ['trayectoria', 'Trayectoria'],
   ['sobre-mi', 'Sobre mí'],
-  ['ideas', 'Ideas'],
   ['prensa', 'Prensa'],
+];
+
+// Propuesta de servicios y temas: pendiente de validar por Alejandro.
+export const consultoria = [
+  {
+    para: 'Si diriges una empresa',
+    texto: 'Revisamos juntos los números y las decisiones que dependen de ellos: qué da dinero, qué lo consume y qué conviene hacer primero.',
+    temas: ['Control de gestión y tesorería', 'Plan financiero y de crecimiento', 'Búsqueda de financiación'],
+    asunto: 'Consultoría para mi empresa',
+    accion: 'Consultar por mi empresa',
+  },
+  {
+    para: 'Si estás emprendiendo',
+    texto: 'Te ayudo a pasar de la idea a un negocio que se sostenga, y a llegar preparado a la reunión con quien puede invertir en él.',
+    temas: ['Modelo de negocio y primeros números', 'Preparación de una ronda de inversión', 'Decisiones difíciles, como cambiar de rumbo'],
+    asunto: 'Orientación para mi proyecto',
+    accion: 'Consultar por mi proyecto',
+  },
+];
+
+export const charlas = [
+  ['Lo que nadie te cuenta de una ronda de inversión', 'Cómo se prepara, qué te preguntan y qué cambia después de cerrarla.'],
+  ['Finanzas para quien no quiere ser financiero', 'Los pocos números que todo emprendedor debería mirar cada semana.'],
+  ['De auxiliar administrativo a CEO', 'Diez años dentro de una empresa antes de fundar la mía, y lo que aprendí en cada puesto.'],
+  ['Cambiar de rumbo sin perder la empresa', 'Cómo Votum pasó de startup de cannabinoides a laboratorio biotecnológico.'],
 ];
 
 export const votum = {
@@ -75,4 +101,4 @@ export const prensa = [
   ['Emprendedores', 'entrevista', 'Conversación con los fundadores de Votum World', 'https://emprendedores.es/startups/votum-world-entrevista/'],
 ];
 
-export const motivos = ['Invertir o colaborar', 'Proponer una ponencia o entrevista', 'Contarme una idea'];
+export const motivos = ['Consultoría para mi empresa', 'Orientación para mi proyecto', 'Una charla o conferencia', 'Prensa u otro asunto'];

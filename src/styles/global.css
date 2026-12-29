@@ -55,6 +55,23 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2.25rem; }
 .portada :focus-visible, .contacto :focus-visible { outline-color: #fff; }
 
+/* Consultoría y charlas */
+.consultoria, .charlas { padding: var(--aire) var(--margen); }
+.consultoria h2 { max-width: 14em; }
+.publicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.publicos h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); }
+.publicos p { max-width: 34rem; margin-top: .75rem; font-size: 1.1875rem; }
+.publicos ul { margin-block: 1.5rem 2rem; }
+.publicos li { padding-left: 1.25rem; background: linear-gradient(var(--azul-raya), var(--azul-raya)) 0 .45em / .3rem 1em no-repeat; font-weight: 600; }
+.publicos li + li { margin-top: .6rem; }
+.charlas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--tinta); color: #fff; }
+.charlas .fija p { max-width: 28rem; margin-top: 1.5rem; }
+.charlas .boton { margin-top: 2rem; }
+.charlas li + li { margin-top: 2.5rem; }
+.charlas h3 { font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-stretch: 112%; line-height: 1.12; text-wrap: balance; }
+.charlas li p { max-width: 34rem; margin-top: .6rem; color: var(--oxford); }
+.charlas :focus-visible { outline-color: #fff; }
+
 /* Empresas */
 .empresas, .trayectoria, .ideas, .prensa { padding: var(--aire) var(--margen); }
 .empresas h2 { max-width: 16em; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
@@ -134,14 +151,14 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @media (max-width: 60rem) {
   .cabecera > nav, .cabecera > .boton { display: none; }
   .menu-movil { display: block; }
-  .votum, .trayectoria, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
+  .votum, .trayectoria, .charlas, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
   .fija { position: static; }
 }
 @media (max-width: 45rem) {
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .portada-texto { grid-area: 1 / 1; padding: 2.75rem var(--margen) 2rem; }
   .retrato { grid-area: 2 / 1; width: 92%; max-height: none; }
-  .pareja, .ideas ul, .votum dl { grid-template-columns: minmax(0, 1fr); }
+  .pareja, .publicos, .ideas ul, .votum dl { grid-template-columns: minmax(0, 1fr); }
   .trayectoria li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

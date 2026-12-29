@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { sitio, votum, otras, trayectoria, prensa, motivos } from '../data/sitio.js';
+import { sitio, consultoria, charlas, votum, otras, trayectoria, prensa, motivos } from '../data/sitio.js';
 import { articulos } from '../data/articulos.js';
 // Fotos opcionales: si el archivo no está en src/fotos/, el hueco no aparece.
 const archivos = import.meta.glob('../fotos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
@@ -13,22 +13,48 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
 <Base>
   <section class="portada">
     <div class="portada-texto">
-      <h1>Crear hoy lo que tenga sentido mañana</h1>
+      <h1>Ayudo a crecer a empresas y emprendedores</h1>
       <p>
-        Soy Alejandro Martí. Construyo empresas desde Murcia: un laboratorio biotecnológico, una marca de
-        running y una focacceria.
+        Soy Alejandro Martí, CEO de Votum Labs. Vengo de las finanzas, he cerrado rondas de inversión y he
+        cofundado tres empresas. Comparto lo aprendido como consultor y como conferenciante.
       </p>
       <div class="acciones">
-        <a class="boton claro" href="#empresas">Ver mis empresas</a>
-        <a class="enlace" href={sitio.linkedin}>Seguirme en LinkedIn</a>
+        <a class="boton claro" href="#contacto">Cuéntame tu caso</a>
+        <a class="enlace" href="#charlas">Ver las charlas</a>
       </div>
     </div>
     <img class="retrato" src="/img/alejandro.webp" width="574" height="589" fetchpriority="high"
       alt="Alejandro Martí sonríe, con gafas y camisa de rayas azules" />
   </section>
 
+  <section id="consultoria" class="consultoria" aria-labelledby="t-consultoria">
+    <h2 id="t-consultoria">Consultoría de alguien que también paga nóminas</h2>
+    <div class="publicos">
+      {consultoria.map((c) => (
+        <article>
+          <h3>{c.para}</h3>
+          <p>{c.texto}</p>
+          <ul>{c.temas.map((t) => <li>{t}</li>)}</ul>
+          <a class="boton" href={correo(c.asunto)}>{c.accion}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="charlas" class="charlas" aria-labelledby="t-charlas">
+    <div class="fija">
+      <h2 id="t-charlas">Charlas sobre emprender, finanzas e inversión</h2>
+      <p>Para empresas, universidades, asociaciones y eventos. He participado en BIOSPAIN 2026, WaykUP 2025 y encuentros de AJE Región de Murcia.</p>
+      {ponencia && <Image class="foto-seccion" src={ponencia} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 36vw" alt="Alejandro Martí durante una ponencia" />}
+      <a class="boton claro" href={correo('Una charla o conferencia')}>Pedir una charla</a>
+    </div>
+    <ul>
+      {charlas.map(([titulo, texto]) => <li><h3>{titulo}</h3><p>{texto}</p></li>)}
+    </ul>
+  </section>
+
   <section id="empresas" class="empresas" aria-labelledby="t-empresas">
-    <h2 id="t-empresas">Tres empresas, una misma forma de construir</h2>
+    <h2 id="t-empresas">Lo que aconsejo lo pongo a prueba en mis empresas</h2>
 
     <article class="votum">
       <div class="tela tela-votum">
@@ -63,10 +89,7 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
   </section>
 
   <section id="trayectoria" class="trayectoria" aria-labelledby="t-trayectoria">
-    <div class="fija">
-      <h2 id="t-trayectoria">De las finanzas al laboratorio</h2>
-      {ponencia && <Image class="foto-seccion" src={ponencia} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 36vw" alt="Alejandro Martí durante una ponencia" />}
-    </div>
+    <h2 id="t-trayectoria" class="fija">De las finanzas al laboratorio</h2>
     <ol>
       {trayectoria.map(([fecha, titulo, texto]) => (
         <li><span class="fecha">{fecha}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>
