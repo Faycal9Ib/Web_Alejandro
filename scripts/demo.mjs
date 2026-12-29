@@ -17,7 +17,7 @@ for (const f of globSync('docs/**/*.html')) {
   // Cada página calcula su propia URL absoluta para og:url y canonical.
   const ruta = f.replace(/^docs\//, '').replace(/index\.html$/, '');
   const paginaUrl = url + ruta;
-  const social = url + 'img/social.jpg';
+  const social = url + 'img/social-v2.jpg';
   const metaOg = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${paginaUrl}">`,
