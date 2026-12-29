@@ -1,0 +1,72 @@
+/* Guía de marca: una página pensada para leer y aprobar, sin distracciones. */
+.marca header { padding: clamp(3.5rem, 8vw, 7rem) var(--margen) clamp(2rem, 5vw, 4rem); background: var(--oxford); }
+.marca h1 { max-width: 14em; }
+.marca header p { max-width: 42rem; margin-top: 1.5rem; font-size: 1.3125rem; line-height: 1.45; }
+.marca section { padding: var(--aire) var(--margen); }
+.marca section + section { border-top: 1px solid rgba(14, 34, 64, .08); }
+.marca h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.marca h3 { margin-bottom: .5rem; }
+.marca p { max-width: 42rem; }
+.marca p + p { margin-top: 1rem; }
+
+/* Concepto */
+.principios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem; }
+.principios h3 { color: var(--azul); font-size: 1.375rem; }
+.principios p { font-size: 1.0625rem; }
+
+/* Paleta */
+.paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.pastilla { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4/3; padding: 1rem 1.25rem; border-radius: .75rem; overflow: hidden; }
+.pastilla.oscuro { color: #fff; }
+.pastilla.claro { color: var(--tinta); border: 1px solid rgba(14, 34, 64, .08); }
+.pastilla .nombre-color { font-weight: 650; letter-spacing: -.01em; font-size: 1.125rem; }
+.pastilla code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: .95rem; opacity: .85; }
+.pastilla small { display: block; margin-top: .5rem; opacity: .85; font-size: .9375rem; line-height: 1.35; }
+
+/* Tipografía */
+.tipos { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+.tipos dt { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: .95rem; color: var(--gris); }
+.tipos dd { margin-top: .35rem; }
+.muestra.display { font-size: clamp(2.6rem, 5.4vw, 5.5rem); font-stretch: 112%; font-weight: 680; letter-spacing: -.03em; line-height: 1.04; }
+.muestra.subtitle { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 650; letter-spacing: -.01em; }
+.muestra.body { font-size: 1.0625rem; line-height: 1.6; max-width: 42rem; }
+.muestra.firma { font-size: 1.5rem; font-stretch: 112%; font-weight: 700; letter-spacing: -.02em; }
+
+/* Logo */
+.logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin-top: 1rem; }
+.marco { display: grid; place-items: center; padding: 2.5rem; border-radius: .75rem; background: #fff; border: 1px solid rgba(14, 34, 64, .1); aspect-ratio: 4 / 3; }
+.marco.isotipo { aspect-ratio: 1 / 1; }
+.marco.oscuro { background: var(--tinta); border-color: var(--tinta); }
+.marco img { width: auto; max-width: 70%; height: auto; max-height: 65%; }
+.marco.isotipo img { max-width: 60%; max-height: 60%; }
+.logo-h { display: flex; align-items: center; gap: 1.25rem; width: 100%; justify-content: center; }
+.logo-h img { height: 3.25rem; width: auto; max-width: none; max-height: none; }
+.logo-h span { font-stretch: 112%; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -.025em; color: var(--tinta); line-height: 1; }
+.reglas { margin-top: 1.5rem; }
+.reglas li { padding-left: 1.5rem; background: linear-gradient(var(--azul), var(--azul)) 0 .5em / .5rem .25rem no-repeat; font-size: 1.0625rem; }
+.reglas li + li { margin-top: .75rem; }
+
+/* Iconos */
+.iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.icono { display: flex; gap: 1rem; padding: 1.25rem; border-radius: .75rem; background: var(--oxford); }
+.icono svg { width: 2.75rem; height: 2.75rem; flex: none; color: var(--azul); }
+.icono h3 { font-size: 1.125rem; margin-bottom: .25rem; }
+.icono p { font-size: .9375rem; line-height: 1.4; color: var(--tinta); }
+
+/* Empresas */
+.empresas-marca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.empresa-marca .tela { height: 7rem; border-radius: .5rem; margin-bottom: 1rem; }
+.empresa-marca h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+.empresa-marca p { font-size: .9375rem; line-height: 1.4; }
+
+/* Firma */
+.firma-pie { padding: var(--aire) var(--margen); background: var(--tinta); color: #fff; text-align: center; }
+.firma-pie p { margin: 0 auto; max-width: 32rem; }
+.firma-pie .lema { font-size: clamp(2rem, 4vw, 3.5rem); font-stretch: 112%; font-weight: 680; letter-spacing: -.02em; line-height: 1.1; }
+.firma-pie .sello { margin-top: 1rem; color: var(--oxford); font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; }
+
+@media (max-width: 60rem) {
+  .principios, .empresas-marca { grid-template-columns: minmax(0, 1fr); }
+  .logos { grid-template-columns: minmax(0, 1fr); }
+  .logos-horizontal { grid-template-columns: minmax(0, 1fr); }
+}
