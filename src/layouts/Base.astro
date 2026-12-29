@@ -31,12 +31,22 @@ const persona = {
     <link rel="shortcut icon" href="/favicon.ico" />
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={sitio.nombre} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     {canonica && <link rel="canonical" href={canonica} />}
     {canonica && <meta property="og:url" content={canonica} />}
     {social && <meta property="og:image" content={social} />}
+    {social && <meta property="og:image:secure_url" content={social} />}
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${sitio.nombre} — ${descripcion}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    {social && <meta name="twitter:image" content={social} />}
+    <meta name="twitter:image:alt" content={`${sitio.nombre} — ${descripcion}`} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
   </head>
   <body>

@@ -3,7 +3,7 @@
 import { cpSync, readFileSync, writeFileSync, renameSync, rmSync, globSync } from 'node:fs';
 
 // Dirección donde se verá; hace falta para la imagen que muestra WhatsApp al pegar el enlace.
-const url = process.env.DEMO_URL || 'https://thothalpha.github.io/Web_Alejandro/';
+const url = process.env.DEMO_URL || 'https://faycal9ib.github.io/Web_Alejandro/';
 
 rmSync('docs', { recursive: true, force: true });
 cpSync('dist', 'docs', { recursive: true });
@@ -14,12 +14,26 @@ writeFileSync('docs/.nojekyll', '');
 
 for (const f of globSync('docs/**/*.html')) {
   const sube = '../'.repeat(f.split(/[\\/]/).length - 2);
+  // Cada página calcula su propia URL absoluta para og:url y canonical.
+  const ruta = f.replace(/^docs\//, '').replace(/index\.html$/, '');
+  const paginaUrl = url + ruta;
+  const social = url + 'img/social.jpg';
+  const metaOg = [
+    `<meta name="robots" content="noindex, nofollow">`,
+    `<link rel="canonical" href="${paginaUrl}">`,
+    `<meta property="og:url" content="${paginaUrl}">`,
+    `<meta property="og:image" content="${social}">`,
+    `<meta property="og:image:secure_url" content="${social}">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:image" content="${social}">`,
+  ].join('');
   const html = readFileSync(f, 'utf8')
     .replaceAll('/_astro/', '/assets/')
-    .replace(/(src|href)="\/(?!\/)([^"]*)"/g, (_, a, ruta) => `${a}="${sube + ruta || './'}"`)
+    .replace(/(src|href)="\/(?!\/)([^"]*)"/g, (_, a, r) => `${a}="${sube + r || './'}"`)
     .replace(/(srcset)="([^"]*)"/g, (_, a, v) => `${a}="${v.replace(/(^|,\s*)\//g, `$1${sube}`)}"`)
-    .replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">')
-    .replace('</head>', `<meta property="og:image" content="${url}img/social.jpg"></head>`);
+    .replace('<meta charset="utf-8">', `<meta charset="utf-8">${metaOg}`);
   if (!html.includes('noindex')) throw new Error(`Sin noindex: ${f}`);
   writeFileSync(f, html);
 }
