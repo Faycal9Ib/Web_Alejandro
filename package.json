@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/web.mjs"
+    "test": "node tests/web.mjs",
+    "demo": "astro build && node scripts/demo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.1",

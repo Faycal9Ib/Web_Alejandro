@@ -8,6 +8,7 @@ Web para presentar a Alejandro Martí como consultor, inversor y conferenciante.
 npm install
 npm run dev      # desarrollo
 npm run build    # genera dist/
+npm run demo     # genera docs/, la versión para enseñar en GitHub Pages (sin indexar)
 npm test         # pruebas en Chromium sobre dist/ (capturas en capturas/)
 ```
 
