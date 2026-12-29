@@ -155,6 +155,31 @@ const titulo = `${marca.titulo} — Alejandro Martí`;
       </div>
     </section>
 
+    <section id="empresas">
+      <h2>Tres empresas, tres paletas</h2>
+      <p>Cada una de las empresas de Alejandro tiene identidad propia: logos, colores y tipografía trabajados en su contexto. La guía personal de Alejandro no las sustituye, solo las acoge; cuando aparecen juntas, cada una conserva su firma.</p>
+      <div class="empresas-marca">
+        {marca.empresas.map((e) => (
+          <article class="empresa-marca">
+            <div class="empresa-logo">
+              <img src={e.logo} alt={`Logo de ${e.nombre}`} style={`height:${e.logoAlto}px`} />
+            </div>
+            <h3>
+              <a href={e.url} rel="noopener">{e.nombre}</a>
+            </h3>
+            <p class="cargo">{e.cargo}</p>
+            <p>{e.descripcion}</p>
+            <ul class="paleta-empresa" aria-label={`Paleta de ${e.nombre}`}>
+              {e.paleta.map((c) => (
+                <li class={c.tono} style={`background:${c.valor}`} title={`${c.nombre} · ${c.valor}`}>
+                  <span>{c.nombre}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   </article>
 
   <aside class="firma-pie">

@@ -42,7 +42,10 @@ const persona = {
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="cabecera">
-      <a class="firma" href="/">Alejandro Martí</a>
+      <a class="firma" href="/" aria-label="Portada de Alejandro Martí">
+        <img src="/favicon-64.png" alt="" width="36" height="36" aria-hidden="true" />
+        <span>Alejandro Martí</span>
+      </a>
       <nav aria-label="Principal">
         {menu.map(([id, texto]) => <a href={`/#${id}`}>{texto}</a>)}
       </nav>
