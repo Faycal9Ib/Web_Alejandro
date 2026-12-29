@@ -1,0 +1,28 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Dato from '../layouts/Dato.astro';
+import { titular } from '../data/legal.js';
+import { sitio } from '../data/sitio.js';
+---
+<Legal titulo="Aviso legal" descripcion="Titular y condiciones de uso de la web personal de Alejandro Martí.">
+  <h2>Quién es el titular</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, estos son los datos del titular de esta web:</p>
+  <ul>
+    <li>Titular: <Dato valor={titular.nombre} falta="nombre o razón social" /></li>
+    <li>NIF: <Dato valor={titular.nif} falta="NIF" /></li>
+    <li>Domicilio: <Dato valor={titular.domicilio} falta="domicilio" /></li>
+    {titular.registro && <li>Datos registrales: {titular.registro}</li>}
+    <li>Correo electrónico: <a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+  </ul>
+  <h2>Para qué sirve esta web</h2>
+  <p>Presenta la trayectoria, las empresas y las ideas de Alejandro Martí, y ofrece una vía de contacto. No vende productos ni servicios. Visitarla es gratuito y no requiere registro.</p>
+  <h2>Qué información contiene</h2>
+  <p>El contenido es informativo. Las menciones a productos de salud y bienestar no son consejo médico ni veterinario. La información sobre rondas de financiación no es una oferta ni una recomendación de inversión.</p>
+  <p>Se procura que los datos sean correctos y estén al día, aunque pueden contener errores o quedar desactualizados. Si detectas alguno, escribe al correo indicado.</p>
+  <h2>Propiedad intelectual e industrial</h2>
+  <p>Los textos, las fotografías y el diseño pertenecen al titular o se usan con autorización. Las marcas y los logotipos pertenecen a sus respectivos propietarios. Puedes enlazar esta web y citar sus textos indicando la fuente; para otros usos, pide permiso antes.</p>
+  <h2>Enlaces a otras webs</h2>
+  <p>Esta web enlaza a páginas de empresas, medios y redes sociales. Cada una tiene sus propias condiciones, y el titular no controla sus contenidos. Si se tiene conocimiento de que un enlace lleva a contenido ilícito, se retirará.</p>
+  <h2>Ley aplicable</h2>
+  <p>Se aplica la legislación española. Los conflictos se someterán a los juzgados y tribunales que correspondan según la ley.</p>
+</Legal>

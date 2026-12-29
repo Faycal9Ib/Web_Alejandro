@@ -145,3 +145,16 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
   html { scroll-behavior: auto; }
   .portada::before { animation: none; }
 }
+
+/* Páginas legales */
+.pie nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.pie a { text-underline-offset: .25em; }
+.legal header { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.legal h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+.legal .cuerpo { padding-bottom: var(--aire); font-size: 1.125rem; }
+.legal .cuerpo h2 { margin: 3rem 0 .75rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
+.legal .cuerpo > h2:first-child { margin-top: 0; }
+.legal .cuerpo p + p { margin-top: 1rem; }
+.legal .cuerpo ul { margin-top: 1rem; }
+.legal .cuerpo li + li { margin-top: .35rem; }
+.legal mark { padding: .1em .35em; background: #ffe08a; color: var(--tinta); }

@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import { actualizado } from '../data/legal.js';
+const { titulo, descripcion } = Astro.props;
+---
+<Base titulo={`${titulo}, Alejandro Martí`} descripcion={descripcion}>
+  <article class="articulo legal">
+    <header><h1>{titulo}</h1><p>Última actualización: {actualizado}</p></header>
+    <div class="cuerpo"><slot /></div>
+  </article>
+</Base>

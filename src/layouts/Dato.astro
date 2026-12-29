@@ -1,0 +1,4 @@
+---
+const { valor, falta } = Astro.props;
+---
+{valor ? valor : <mark>[Pendiente: {falta}]</mark>}

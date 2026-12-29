@@ -52,7 +52,7 @@ const persona = {
     <main id="contenido"><slot /></main>
     <footer class="pie">
       <p>© {new Date().getFullYear()} Alejandro Martí, Murcia</p>
-      <p>Esta web no usa cookies ni guarda tus datos.</p>
+      <nav aria-label="Legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad y cookies</a></nav>
     </footer>
     <script>
       const menu = document.querySelector<HTMLDetailsElement>('.menu-movil')!;

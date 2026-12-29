@@ -1,0 +1,28 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Dato from '../layouts/Dato.astro';
+import { titular } from '../data/legal.js';
+import { sitio } from '../data/sitio.js';
+---
+<Legal titulo="Privacidad y cookies" descripcion="Qué datos trata la web personal de Alejandro Martí y cómo ejercer tus derechos.">
+  <p>Esta web no tiene formularios, registro, analítica ni publicidad. Solo se tratan tus datos si escribes un correo, además de los registros técnicos necesarios para servir la página.</p>
+  <h2>Responsable</h2>
+  <ul>
+    <li>Responsable: <Dato valor={titular.nombre} falta="nombre o razón social" /></li>
+    <li>NIF: <Dato valor={titular.nif} falta="NIF" /></li>
+    <li>Domicilio: <Dato valor={titular.domicilio} falta="domicilio" /></li>
+    <li>Contacto: <a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+  </ul>
+  <h2>Si escribes un correo</h2>
+  <p>Se tratan tu dirección, tu nombre y lo que cuentes en el mensaje, con el único fin de atenderlo. La base legal es el interés legítimo en responder a quien se pone en contacto o, si pides información para un posible acuerdo, la aplicación de medidas precontractuales a petición tuya (artículo 6.1, letras f y b, del Reglamento General de Protección de Datos).</p>
+  <p>Los mensajes se conservan mientras dure la conversación y, después, durante los plazos en que puedan exigirse responsabilidades legales. No incluyas datos de salud ni otra información sensible.</p>
+  <h2>Al visitar la web</h2>
+  <p>El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP, la fecha y la página solicitada, para mantener el servicio y su seguridad. La base legal es el interés legítimo en que la web funcione de forma segura. Proveedor: <Dato valor={titular.alojamiento} falta="proveedor de alojamiento" />.</p>
+  <h2>Quién puede acceder a tus datos</h2>
+  <p>Los proveedores de alojamiento y de correo electrónico, que actúan por encargo del responsable, y las autoridades cuando la ley obligue. Tus datos no se venden. Si algún proveedor los tratara fuera del Espacio Económico Europeo, se aplicarían las garantías que exige el Reglamento.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, la limitación de su tratamiento y su portabilidad, así como oponerte a él, escribiendo a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>. No se toman decisiones automatizadas ni se elaboran perfiles.</p>
+  <p>Si crees que no se han respetado tus derechos, puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
+  <h2>Cookies</h2>
+  <p>Esta web no usa cookies ni guarda información en tu navegador, por eso no verás un aviso de cookies. Las webs enlazadas pueden usarlas según sus propias políticas.</p>
+</Legal>

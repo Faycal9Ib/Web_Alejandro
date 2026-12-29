@@ -23,7 +23,7 @@ async function abrir(ruta, width, height = 900) {
 }
 
 try {
-  const rutas = ['/', ...articulos.map((a) => `/journal/${a.slug}/`)];
+  const rutas = ['/', '/aviso-legal/', '/privacidad/', ...articulos.map((a) => `/journal/${a.slug}/`)];
   await Promise.all(rutas.flatMap((ruta) => [320, 390, 768, 1024, 1440, 1920].map(async (w) => {
     const p = await abrir(ruta, w);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Desborda ${ruta} a ${w}px`);
@@ -39,7 +39,7 @@ try {
         await p.addStyleTag({ content: '.cabecera,.trayectoria h2{position:static!important}' });
         await p.screenshot({ path: `capturas/completa-${w}.png`, fullPage: true });
       }
-    } else if (w === 1440 && ruta.includes('liderar')) await p.screenshot({ path: 'capturas/articulo.png' });
+    } else if (w === 1440 && /liderar|aviso/.test(ruta)) await p.screenshot({ path: `capturas/${ruta.split('/').at(-2)}.png` });
     await p.context().close();
   })));
 
@@ -56,8 +56,12 @@ try {
   assert.equal(await m.locator('.menu-movil').getAttribute('open'), null);
   assert.equal(new URL(m.url()).hash, '#trayectoria');
 
+  // La política afirma que no se guarda nada en el navegador: comprobarlo.
+  assert.deepEqual(await p.context().cookies(), []);
+  assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length), 0);
+
   assert.deepEqual(errores, []);
-  console.log('Todo correcto: 5 páginas en 6 anchos, imágenes, anclas, copiar correo y menú móvil.');
+  console.log('Todo correcto: 7 páginas en 6 anchos, imágenes, anclas, copiar correo, menú móvil y sin cookies.');
 } finally {
   await navegador.close();
   await servidor.stop();
