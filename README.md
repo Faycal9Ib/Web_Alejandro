@@ -23,10 +23,21 @@ Con dominio definitivo, compilar con `SITE_URL=https://dominio.com npm run build
 | `src/data/legal.js` | Datos del titular para el aviso legal y la privacidad |
 | `src/styles/global.css` | Diseño |
 
+## Fotos
+
+Guardar el original en `src/fotos/` con uno de estos nombres (jpg, png o webp). Al compilar se optimiza y aparece en su sección; sin archivo, el hueco no se ve.
+
+- `ponencia`: junto a la trayectoria.
+- `running`: en «Sobre mí».
+
+Solo fotos enviadas por Alejandro y con permiso del fotógrafo y de quien aparezca.
+
 ## Pendiente de validar por Alejandro
 
-- Cargo: el borrador dice CEO; votumlabs.com y la prensa dicen CoCEO, junto a Borja Vera.
-- Cifras: ronda de 1,2 M€ y más de 2.000 farmacias (El Referente, 13/11/2026).
+- Cargo: usamos CEO, como LinkedIn, Cesgar y Madrid Actual (diciembre de 2026). votumlabs.com y otros medios dicen CoCEO, junto a Borja Vera.
+- RUMM: figura como cofundador. El borrador decía también CFO, sin otra fuente.
+- Cifras: ronda de 1,2 M€ (otra fuente dice 1,1) y más de 2.000 farmacias (otra dice más de 700).
+- Año de fundación: la prensa dice 2021; LinkedIn, junio de 2020.
 - Los cuatro artículos son propuestas escritas por una IA en primera persona.
 - Correo de contacto: ahora es el corporativo, `info@votumlabs.com`.
 - Uso de los logos de Votum Labs, RUMM e Il Marchigiano.

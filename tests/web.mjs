@@ -36,7 +36,7 @@ try {
       });
       if ([390, 768, 1440].includes(w)) await p.screenshot({ path: `capturas/portada-${w}.png` });
       if ([390, 1440].includes(w)) {
-        await p.addStyleTag({ content: '.cabecera,.trayectoria h2{position:static!important}' });
+        await p.addStyleTag({ content: '.cabecera,.fija{position:static!important}' });
         await p.screenshot({ path: `capturas/completa-${w}.png`, fullPage: true });
       }
     } else if (w === 1440 && /liderar|aviso/.test(ruta)) await p.screenshot({ path: `capturas/${ruta.split('/').at(-2)}.png` });

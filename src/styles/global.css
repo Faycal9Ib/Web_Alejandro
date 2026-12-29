@@ -81,11 +81,14 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 
 /* Trayectoria */
 .trayectoria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: #eaf1fb; }
-.trayectoria h2 { position: sticky; top: 7rem; align-self: start; }
+.fija { position: sticky; top: 7rem; align-self: start; }
 .trayectoria li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .25rem 1.5rem; }
 .trayectoria li + li { margin-top: 2.75rem; }
 .fecha { color: var(--azul); font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
 .trayectoria p { margin-top: .4rem; max-width: 36rem; }
+
+/* Fotos opcionales de src/fotos/ */
+.foto-seccion { width: 100%; height: auto; max-height: 55vh; margin-top: 2rem; object-fit: cover; }
 
 /* Sobre mí */
 .sobre { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); padding: var(--aire) var(--margen); }
@@ -132,7 +135,7 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
   .cabecera > nav, .cabecera > .boton { display: none; }
   .menu-movil { display: block; }
   .votum, .trayectoria, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
-  .trayectoria h2 { position: static; }
+  .fija { position: static; }
 }
 @media (max-width: 45rem) {
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }

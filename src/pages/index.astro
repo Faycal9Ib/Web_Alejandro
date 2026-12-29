@@ -1,7 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { sitio, votum, otras, trayectoria, prensa, motivos } from '../data/sitio.js';
 import { articulos } from '../data/articulos.js';
+// Fotos opcionales: si el archivo no está en src/fotos/, el hueco no aparece.
+const archivos = import.meta.glob('../fotos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const foto = (nombre) => Object.entries(archivos).find(([ruta]) => ruta.split('/').pop().startsWith(nombre + '.'))?.[1];
+const ponencia = foto('ponencia');
+const running = foto('running');
 const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('Para Alejandro Martí: ' + asunto)}`;
 ---
 <Base>
@@ -57,7 +63,10 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
   </section>
 
   <section id="trayectoria" class="trayectoria" aria-labelledby="t-trayectoria">
-    <h2 id="t-trayectoria">De las finanzas al laboratorio</h2>
+    <div class="fija">
+      <h2 id="t-trayectoria">De las finanzas al laboratorio</h2>
+      {ponencia && <Image class="foto-seccion" src={ponencia} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 36vw" alt="Alejandro Martí durante una ponencia" />}
+    </div>
     <ol>
       {trayectoria.map(([fecha, titulo, texto]) => (
         <li><span class="fecha">{fecha}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>
@@ -66,7 +75,10 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
   </section>
 
   <section id="sobre-mi" class="sobre" aria-labelledby="t-sobre">
-    <h2 id="t-sobre">A las seis de la mañana suelo estar corriendo</h2>
+    <div>
+      <h2 id="t-sobre">A las seis de la mañana suelo estar corriendo</h2>
+      {running && <Image class="foto-seccion" src={running} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 44vw" alt="Alejandro Martí en una carrera" />}
+    </div>
     <div>
       <p>
         Corro mientras amanece y me tomo un café en silencio antes del caos del día.

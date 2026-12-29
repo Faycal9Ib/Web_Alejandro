@@ -37,7 +37,7 @@ export const otras = [
     logo: '/img/rumm.png',
     ancho: 600,
     alto: 94,
-    cargo: 'CFO y cofundador',
+    cargo: 'Cofundador',
     texto:
       'Ropa técnica de running y trail. Las siglas son una declaración: Running Under Major Meaning. Correr es algo más que sumar kilómetros.',
     url: 'https://rummclub.com/',
@@ -55,16 +55,18 @@ export const otras = [
   },
 ];
 
-// Fuentes: votumlabs.com/we-are-votum, Contxto, El Referente, MuyPymes, Murcia.com.
+// Fuentes: su perfil de LinkedIn (2011 a 2021), Cesgar y Madrid Actual (premio de 2026), votumlabs.com/we-are-votum, Contxto, El Referente, MuyPymes, Murcia.com.
 export const trayectoria = [
-  ['Antes de 2021', 'De los números a la empresa', 'Grado en ADE por la Universidad de Murcia y máster en control y gestión financiera. Dirección financiera, operaciones y comercio internacional en Malofe.'],
+  ['2011', 'Empiezo desde abajo', 'Entro como auxiliar administrativo en Malofe, fabricante de envases metálicos, mientras estudio ADE en la Universidad de Murcia.'],
+  ['2019', 'Director financiero', 'Tras pasar por contabilidad y control financiero, asumo la dirección financiera de Malofe. La completo con un curso superior en el Colegio de Economistas de la Región de Murcia.'],
   ['2021', 'Nace Votum', 'Borja Vera y yo fundamos la compañía en Murcia, entonces con el nombre de Votum World.'],
   ['2023', 'Primer paso en América', 'Abrimos filial en México y colaboramos con la Universidad de Murcia, la UCAM y el IMIB.'],
   ['2025', 'Dos premios y el sello B Corp', 'Recibo el Premio Jóvenes Empresarios de AJE y CaixaBank, y Votum Labs es elegida Mejor Startup de la Región de Murcia en los premios de Banco Sabadell. Superamos los 550.000 € de financiación privada.'],
-  ['2026', 'De startup a laboratorio', 'Votum Labs cierra una ronda Pre-Serie A de 1,2 millones, con family offices de la Región de Murcia, para crecer en Europa y México.'],
+  ['2026', 'De startup a laboratorio', 'Votum Labs cierra una ronda Pre-Serie A de 1,2 millones, con family offices de la Región de Murcia, para crecer en Europa y México. En diciembre recibo el premio al Mejor Emprendedor en los XIX Premios Pyme de Expansión e IFEMA Madrid.'],
 ];
 
 export const prensa = [
+  ['Cesgar', 'diciembre de 2026', 'La XIX edición de los Premios Pyme de Expansión e Ifema elige a sus ganadores', 'https://cesgar.es/la-xix-edicion-de-los-premios-pyme-de-expansion-e-ifema-elige-a-sus-ganadores/'],
   ['El Referente', 'noviembre de 2026', 'Votum Labs cierra una ronda de 1,2 millones de euros', 'https://elreferente.es/inversiones/votum-labs-cierra-una-ronda-12-millones-de-euros/'],
   ['Murcia.com', 'octubre de 2025', 'Votum Labs, reconocida como mejor startup de la Región de Murcia', 'https://www.murcia.com/empresas/noticias/2025/10/17-votum-labs-reconocida-como-mejor-startup-de-la-region-de-murcia-en-los-premios-empresa-del-ano-banco-sabadell.asp'],
   ['MuyPymes', 'julio de 2025', 'Quién es Alejandro Martí, ganador del Premio AJE 2025 Murcia al Mejor Joven Empresario', 'https://www.muypymes.com/2025/07/24/alejandro-marti-ganador-premio-aje-murcia-joven-empresario'],
