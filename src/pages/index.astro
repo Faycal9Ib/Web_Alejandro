@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio, votum, otras, trayectoria, prensa, motivos } from '../data/sitio.js';
+import { articulos } from '../data/articulos.js';
+const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('Para Alejandro Martí: ' + asunto)}`;
+---
+<Base>
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>Crear hoy lo que tenga sentido mañana</h1>
+      <p>
+        Soy Alejandro Martí. Construyo empresas desde Murcia: un laboratorio biotecnológico, una marca de
+        running y una focacceria.
+      </p>
+      <div class="acciones">
+        <a class="boton claro" href="#empresas">Ver mis empresas</a>
+        <a class="enlace" href={sitio.linkedin}>Seguirme en LinkedIn</a>
+      </div>
+    </div>
+    <img class="retrato" src="/img/alejandro.webp" width="574" height="589" fetchpriority="high"
+      alt="Alejandro Martí sonríe, con gafas y camisa de rayas azules" />
+  </section>
+
+  <section id="empresas" class="empresas" aria-labelledby="t-empresas">
+    <h2 id="t-empresas">Tres empresas, una misma forma de construir</h2>
+
+    <article class="votum">
+      <div class="tela tela-votum">
+        <img class="foto" src="/img/cronidol.webp" width="750" height="595" loading="lazy"
+          alt="Envases, folletos y cartel de Cronidol sobre una mesa de la oficina de Votum Labs" />
+      </div>
+      <div class="votum-texto">
+        <h3><img src="/img/votum.svg" alt="" width="34" height="40" />Votum Labs</h3>
+        <p class="cargo">{votum.cargo}</p>
+        <p>{votum.texto}</p>
+        <p>Sus marcas: {votum.marcas.slice(0, -1).join(', ')} y {votum.marcas.at(-1)}.</p>
+        <a class="enlace" href={votum.url}>Visitar Votum Labs</a>
+      </div>
+      <dl>
+        {votum.datos.map(([cifra, texto]) => <div><dt>{texto}</dt><dd>{cifra}</dd></div>)}
+      </dl>
+    </article>
+
+    <div class="pareja">
+      {otras.map((e) => (
+        <article>
+          <div class={`tela tela-${e.id}`}>
+            <span class="etiqueta"><img src={e.logo} width={e.ancho} height={e.alto} loading="lazy" alt="" /></span>
+          </div>
+          <h3>{e.nombre}</h3>
+          <p class="cargo">{e.cargo}</p>
+          <p>{e.texto}</p>
+          <a class="enlace" href={e.url}>Visitar {e.nombre}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="trayectoria" class="trayectoria" aria-labelledby="t-trayectoria">
+    <h2 id="t-trayectoria">De las finanzas al laboratorio</h2>
+    <ol>
+      {trayectoria.map(([fecha, titulo, texto]) => (
+        <li><span class="fecha">{fecha}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="sobre-mi" class="sobre" aria-labelledby="t-sobre">
+    <h2 id="t-sobre">A las seis de la mañana suelo estar corriendo</h2>
+    <div>
+      <p>
+        Corro mientras amanece y me tomo un café en silencio antes del caos del día.
+        Busco el equilibrio entre la disciplina y la creatividad, porque liderar también es mantenerte
+        alineado contigo mismo.
+      </p>
+      <p>
+        Me formé en finanzas y acabé rodeado de ciencia. De la ciencia he aprendido a cuestionar, medir y
+        volver a intentarlo. Del deporte, que el progreso depende de lo que haces cada día y no de un
+        gran día.
+      </p>
+      <p>
+        No me interesa crear empresas por crearlas. Me interesa convertir ideas en sistemas que mejoren la
+        vida de las personas y que sigan funcionando cuando yo no esté delante.
+      </p>
+    </div>
+  </section>
+
+  <section id="ideas" class="ideas" aria-labelledby="t-ideas">
+    <h2 id="t-ideas">Ideas que me acompañan mientras construyo</h2>
+    <ul>
+      {articulos.map((a) => (
+        <li><a href={`/journal/${a.slug}/`}><h3>{a.titulo}</h3><p>{a.entradilla}</p></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="prensa" class="prensa" aria-labelledby="t-prensa">
+    <h2 id="t-prensa">En prensa</h2>
+    <ul>
+      {prensa.map(([medio, fecha, titular, url]) => (
+        <li><a href={url}><span class="medio">{medio}, {fecha}</span><span class="titular">{titular}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contacto" class="contacto" aria-labelledby="t-contacto">
+    <h2 id="t-contacto">Hablemos</h2>
+    <p>Elige un motivo y se abrirá tu correo con el asunto ya escrito.</p>
+    <ul>{motivos.map((m) => <li><a class="boton claro" href={correo(m)}>{m}</a></li>)}</ul>
+    <p class="directo">
+      También puedes escribir a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
+      <button type="button" data-copiar={sitio.email}>Copiar dirección</button>
+      o buscarme en <a href={sitio.linkedin}>LinkedIn</a>.
+    </p>
+    <p class="aviso" role="status"></p>
+  </section>
+</Base>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-copiar]')!;
+  const aviso = document.querySelector('.aviso')!;
+  boton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(boton.dataset.copiar!);
+      aviso.textContent = 'Dirección copiada.';
+    } catch {
+      aviso.textContent = 'Tu navegador no permite copiar. Selecciona la dirección y cópiala a mano.';
+    }
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/global.css';
+import { sitio, menu } from '../data/sitio.js';
+const { titulo = sitio.titulo, descripcion = sitio.descripcion, tipo = 'website' } = Astro.props;
+const canonica = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const social = Astro.site && new URL('/img/social.jpg', Astro.site).href;
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: sitio.nombre,
+  jobTitle: 'CEO y cofundador de Votum Labs',
+  alumniOf: 'Universidad de Murcia',
+  sameAs: [sitio.linkedin],
+  worksFor: { '@type': 'Organization', name: 'Votum Labs', url: 'https://votumlabs.com/' },
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#1f55a8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    {canonica && <meta property="og:url" content={canonica} />}
+    {social && <meta property="og:image" content={social} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="firma" href="/">Alejandro Martí</a>
+      <nav aria-label="Principal">
+        {menu.map(([id, texto]) => <a href={`/#${id}`}>{texto}</a>)}
+      </nav>
+      <a class="boton" href="/#contacto">Contactar</a>
+      <details class="menu-movil">
+        <summary>Menú</summary>
+        <nav aria-label="Móvil">
+          {[...menu, ['contacto', 'Contactar']].map(([id, texto]) => <a href={`/#${id}`}>{texto}</a>)}
+        </nav>
+      </details>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <p>© {new Date().getFullYear()} Alejandro Martí, Murcia</p>
+      <p>Esta web no usa cookies ni guarda tus datos.</p>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.menu-movil')!;
+      menu.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a')) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')!.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
