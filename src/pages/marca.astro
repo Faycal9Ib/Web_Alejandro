@@ -32,8 +32,8 @@ const titulo = `${marca.titulo} — Alejandro Martí`;
         <div class="marco isotipo oscuro" aria-label="Isotipo oficial sobre tinta">
           <img src="/img/isotipo-am.jpg" alt="Monograma AM de Alejandro Martí" />
         </div>
-        <div class="marco isotipo" aria-label="Favicon simplificado sobre blanco">
-          <img src="/img/isotipo-am.svg" alt="Favicon simplificado del monograma AM" />
+        <div class="marco isotipo" aria-label="Isotipo como aparecerá en favicon">
+          <img src="/favicon-128.png" alt="Isotipo AM reducido a tamaño favicon" width="80" height="80" style="width:80px;height:80px" />
         </div>
         <div class="marco" aria-label="Logo horizontal sobre blanco">
           <div class="logo-h">
@@ -155,19 +155,6 @@ const titulo = `${marca.titulo} — Alejandro Martí`;
       </div>
     </section>
 
-    <section id="telas">
-      <h2>Tres telas, tres empresas</h2>
-      <p>Cada empresa usa su propia textura, siempre de rayas verticales. Así una página con las tres juntas se lee de un vistazo y cada negocio mantiene su tono.</p>
-      <div class="empresas-marca">
-        {marca.empresas.map((e) => (
-          <div class="empresa-marca">
-            <div class={`tela ${e.textura}`} aria-hidden="true"></div>
-            <h3>{e.nombre}</h3>
-            <p>{e.descripcion}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   </article>
 
   <aside class="firma-pie">

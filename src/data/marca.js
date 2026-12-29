@@ -37,12 +37,12 @@ export const marca = {
   logo: {
     titular: 'Isotipo y marca verbal',
     cuerpo:
-      'El isotipo es un monograma serif de "AM" entrelazadas, en blanco sobre tela Oxford tinta. Para tamaños pequeños (favicon, pestaña del navegador) se usa la versión simplificada: solo las patas y la "A" central. La marca horizontal añade la firma "Alejandro Martí" a la derecha.',
+      'El isotipo es un monograma serif de "AM" entrelazadas, en blanco sobre tela Oxford tinta. El mismo monograma se usa a cualquier escala: en la portada, en una tarjeta y en la pestaña del navegador. La marca horizontal añade la firma "Alejandro Martí" en Mona Sans a la derecha.',
     reglas: [
       'Respira: el isotipo lleva un margen libre de al menos media altura por cada lado.',
-      'Por debajo de 32 px, usa la versión simplificada (favicon); el monograma entrelazado se pierde en detalle.',
-      'No lo gires, no lo deformes, no cambies la relación entre la "A" y las patas de la "M".',
-      'En fondos claros, usa el bloque tinta completo como está; nunca pongas el monograma blanco directamente sobre blanco.',
+      'Nunca separes la "A" de la "M" ni cambies la proporción del monograma.',
+      'El fondo tinta es parte del isotipo; no lo recortes ni lo pongas encima de otra imagen.',
+      'Si necesitas usarlo sobre un fondo oscuro distinto, respeta el margen; si el fondo es claro, deja el bloque tinta como una pastilla autónoma.',
     ],
   },
   iconos: [
@@ -52,11 +52,6 @@ export const marca = {
     ['compra', 'Compra de empresa', 'Un trazo que entra en una caja y la convierte en otra: transición acordada.'],
     ['ciencia', 'Ciencia aplicada', 'Una gota con tres rayas: lo que viene del laboratorio y se puede tocar.'],
     ['deporte', 'Correr temprano', 'Sol bajo el horizonte con dos rayas: el amanecer como oficina.'],
-  ],
-  empresas: [
-    { nombre: 'Votum Labs', textura: 'tela-votum', descripcion: 'Rayas de hilo azul, violeta y celeste: color sanitario, respirado.' },
-    { nombre: 'Rumm', textura: 'tela-rumm', descripcion: 'Negro mate con dos acentos: la pista y el pulso.' },
-    { nombre: 'Il Marchigiano', textura: 'tela-marchigiano', descripcion: 'Verde oliva y pergamino: el oficio italiano, sin estridencia.' },
   ],
   firma: {
     lema: 'Lo difícil es hacerlo fácil.',

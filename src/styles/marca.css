@@ -53,12 +53,6 @@
 .icono h3 { font-size: 1.125rem; margin-bottom: .25rem; }
 .icono p { font-size: .9375rem; line-height: 1.4; color: var(--tinta); }
 
-/* Empresas */
-.empresas-marca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-.empresa-marca .tela { height: 7rem; border-radius: .5rem; margin-bottom: 1rem; }
-.empresa-marca h3 { font-size: 1.25rem; margin-bottom: .35rem; }
-.empresa-marca p { font-size: .9375rem; line-height: 1.4; }
-
 /* Firma */
 .firma-pie { padding: var(--aire) var(--margen); background: var(--tinta); color: #fff; text-align: center; }
 .firma-pie p { margin: 0 auto; max-width: 32rem; }
@@ -66,7 +60,6 @@
 .firma-pie .sello { margin-top: 1rem; color: var(--oxford); font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; }
 
 @media (max-width: 60rem) {
-  .principios, .empresas-marca { grid-template-columns: minmax(0, 1fr); }
+  .principios { grid-template-columns: minmax(0, 1fr); }
   .logos { grid-template-columns: minmax(0, 1fr); }
-  .logos-horizontal { grid-template-columns: minmax(0, 1fr); }
 }
