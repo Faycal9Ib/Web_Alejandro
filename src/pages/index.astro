@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { sitio, formas, atascos, charlas, votum, otras, trayectoria, prensa } from '../data/sitio.js';
+import { sitio, formas, atascos, diccionario, charlas, votum, otras, trayectoria, prensa } from '../data/sitio.js';
 import { articulos } from '../data/articulos.js';
 // Fotos opcionales: si el archivo no está en src/fotos/, el hueco no aparece.
 const archivos = import.meta.glob('../fotos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
@@ -14,22 +14,24 @@ const correo = ({ asunto, guion }) =>
 <Base>
   <section class="portada">
     <div class="portada-texto">
-      <h1>Ayudo a crecer a pequeñas empresas, a veces desde dentro</h1>
+      <h1>Asesoramiento, capital y adquisición para pequeñas y medianas empresas</h1>
       <p>
-        Soy Alejandro Martí, CEO de Votum Labs. Vengo de las finanzas, he cerrado rondas de inversión y he
-        cofundado tres empresas. Puedo asesorarte, entrar como socio o comprar tu negocio.
+        Alejandro Martí, CEO y cofundador de Votum Labs. Perfil financiero con experiencia en dirección
+        de pymes, cierre de rondas de inversión y fundación de tres compañías. Tres vías de colaboración:
+        asesoramiento operativo, entrada en el capital o adquisición total.
       </p>
       <div class="acciones">
-        <a class="boton claro" href="#colaborar">Ver cómo puedo ayudarte</a>
-        <a class="enlace" href="#charlas">Ver las charlas</a>
+        <a class="boton claro" href="#colaborar">Modalidades de colaboración</a>
+        <a class="enlace" href="#charlas">Agenda de ponencias</a>
       </div>
     </div>
     <img class="retrato" src="/img/alejandro.webp" width="574" height="589" fetchpriority="high"
-      alt="Alejandro Martí sonríe, con gafas y camisa de rayas azules" />
+      alt="Alejandro Martí, CEO y cofundador de Votum Labs" />
   </section>
 
   <section id="colaborar" class="colaborar" aria-labelledby="t-colaborar">
-    <h2 id="t-colaborar">¿Cuánto quieres que me implique?</h2>
+    <h2 id="t-colaborar">Niveles de implicación según el encargo</h2>
+    <p class="intro-colaborar">De una intervención puntual a una operación de M&amp;A. Cada franja crece con la implicación y el horizonte temporal.</p>
     <div class="franjas">
       {formas.map((f) => (
         <details name="implicacion" class={`franja franja-${f.id}`} open={f.id === 'consultoria'}>
@@ -45,18 +47,33 @@ const correo = ({ asunto, guion }) =>
   </section>
 
   <section id="atascos" class="atascos" aria-labelledby="t-atascos">
-    <h2 id="t-atascos">Cuando una pequeña empresa deja de crecer, suele sonar así</h2>
+    <h2 id="t-atascos">Los síntomas que más oigo en pymes estancadas</h2>
     <dl>
       {atascos.map(([frase, texto]) => <div><dt>«{frase}»</dt><dd>{texto}</dd></div>)}
     </dl>
   </section>
 
+  <section id="diccionario" class="diccionario" aria-labelledby="t-diccionario">
+    <div class="fija">
+      <h2 id="t-diccionario">Diccionario breve de pyme</h2>
+      <p>Frases habituales en despachos y comités de dirección, con su lectura financiera real. Útil para distinguir los indicios serios del ruido.</p>
+    </div>
+    <dl class="diccionario-lista">
+      {diccionario.map(([entrada, texto]) => (
+        <div>
+          <dt>{entrada}</dt>
+          <dd>{texto}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
   <section id="charlas" class="charlas" aria-labelledby="t-charlas">
     <div class="fija">
-      <h2 id="t-charlas">Charlas sobre emprender, finanzas e inversión</h2>
-      <p>Para empresas, universidades, asociaciones y eventos. He participado en BIOSPAIN 2026, WaykUP 2025 y encuentros de AJE Región de Murcia.</p>
+      <h2 id="t-charlas">Ponencias sobre emprendimiento, finanzas e inversión</h2>
+      <p>Intervenciones para equipos directivos, universidades, asociaciones empresariales y eventos sectoriales. Participación reciente en BIOSPAIN 2026, WaykUP 2025 y encuentros de AJE Región de Murcia.</p>
       {ponencia && <Image class="foto-seccion" src={ponencia} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 36vw" alt="Alejandro Martí durante una ponencia" />}
-      <a class="boton claro" href={correo(formas[0])}>Pedir una charla</a>
+      <a class="boton claro" href={correo(formas[0])}>Solicitar una ponencia</a>
     </div>
     <ul>
       {charlas.map(([titulo, texto]) => <li><h3>{titulo}</h3><p>{texto}</p></li>)}
@@ -64,7 +81,14 @@ const correo = ({ asunto, guion }) =>
   </section>
 
   <section id="empresas" class="empresas" aria-labelledby="t-empresas">
-    <h2 id="t-empresas">Lo que aconsejo lo pongo a prueba en mis empresas</h2>
+    <h2 id="t-empresas">Mi cartera de participación empresarial</h2>
+    <p class="intro-empresas">Compañías fundadas y participadas donde aplico los mismos criterios que recomiendo.</p>
+
+    <div class="constelacion" aria-hidden="true">
+      <img class="c-logo c-votum" src="/img/votum.svg" alt="" width="52" height="60" />
+      <img class="c-logo c-rumm" src="/img/rumm.png" alt="" width="200" height="31" />
+      <img class="c-logo c-marchigiano" src="/img/marchigiano.svg" alt="" width="140" height="28" />
+    </div>
 
     <ol class="indice-empresas" aria-label="Empresas que Alejandro ha fundado">
       <li>
@@ -83,8 +107,8 @@ const correo = ({ asunto, guion }) =>
             <span class="empresa-nombre">{e.nombre}</span>
             <span class="empresa-meta">
               <span>{e.cargo}</span>
-              <span>{e.texto.split('.')[0]}</span>
-              <span>{e.id === 'rumm' ? 'Desde 2024' : 'Desde 2023'}</span>
+              <span>{e.sector}</span>
+              <span>{e.anio}</span>
             </span>
           </a>
         </li>
@@ -92,11 +116,11 @@ const correo = ({ asunto, guion }) =>
     </ol>
 
     <aside class="votum-destacado">
-      <h3><img src="/img/votum.svg" alt="" width="28" height="33" />Datos clave de Votum Labs</h3>
+      <h3><img src="/img/votum.svg" alt="" width="28" height="33" />Indicadores clave · Votum Labs</h3>
       <dl>
         {votum.datos.map(([cifra, texto]) => <div><dt>{texto}</dt><dd>{cifra}</dd></div>)}
       </dl>
-      <p>{votum.texto} Sus marcas: {votum.marcas.slice(0, -1).join(', ')} y {votum.marcas.at(-1)}.</p>
+      <p>{votum.texto} Marcas de la compañía: {votum.marcas.slice(0, -1).join(', ')} y {votum.marcas.at(-1)}.</p>
       <a class="enlace" href={votum.url}>Más sobre Votum Labs</a>
     </aside>
   </section>
@@ -151,14 +175,18 @@ const correo = ({ asunto, guion }) =>
     </ul>
   </section>
 
+  <aside class="cierre" aria-label="Cierre">
+    <p>Todo empieza en la cuenta de resultados y termina en una conversación. Hablemos.</p>
+  </aside>
+
   <section id="contacto" class="contacto" aria-labelledby="t-contacto">
     <h2 id="t-contacto">Hablemos</h2>
-    <p>Elige un motivo y se abrirá tu correo con un guion para rellenar. No hace falta que envíes documentos confidenciales todavía.</p>
+    <p>Selecciona la modalidad y se abrirá el correo con un guion de referencia. No es necesario adjuntar documentación confidencial en este primer contacto.</p>
     <ul>{formas.map((f) => <li><a class="boton claro" href={correo(f)}>{f.accion}</a></li>)}</ul>
     <p class="directo">
-      También puedes escribir a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
+      También puedes escribir directamente a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
       <button type="button" data-copiar={sitio.email}>Copiar dirección</button>
-      o buscarme en <a href={sitio.linkedin}>LinkedIn</a>.
+      o contactar por <a href={sitio.linkedin}>LinkedIn</a>.
     </p>
     <p class="aviso" role="status"></p>
   </section>

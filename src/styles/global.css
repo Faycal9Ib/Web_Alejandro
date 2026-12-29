@@ -183,6 +183,36 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .contacto .aviso { min-height: 1.6em; margin-top: .5rem; font-size: 1.0625rem; }
 .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.75rem var(--margen); color: var(--gris); }
 
+/* Intros: párrafo breve bajo h2 */
+.intro-colaborar, .intro-empresas { max-width: 44rem; margin-top: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); color: var(--gris); font-size: 1.0625rem; }
+
+/* Diccionario breve: tipografía editorial, misma serifa que titulares */
+.diccionario { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding: var(--aire) var(--margen); background: #0a1a33; color: #e8eef9; }
+.diccionario .fija { position: sticky; top: 5.5rem; align-self: start; max-width: 22rem; }
+.diccionario h2 { color: #fff; margin-bottom: 1.25rem; }
+.diccionario .fija > p { color: #a7b4cc; font-size: 1rem; }
+.diccionario-lista { display: grid; gap: 2.25rem; }
+.diccionario-lista > div { display: grid; gap: .5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.diccionario-lista > div:last-child { border-bottom: none; padding-bottom: 0; }
+.diccionario-lista dt { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+.diccionario-lista dd { color: #c7d2e5; font-size: 1.0625rem; line-height: 1.55; max-width: 38rem; }
+
+/* Constelación de marcas: tres logos flotando con parallax ligero */
+.constelacion { position: relative; height: clamp(5rem, 10vw, 8rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
+.constelacion .c-logo { position: absolute; opacity: .9; filter: grayscale(1) contrast(1.1); transition: opacity .3s, filter .3s; }
+.constelacion .c-logo:hover { opacity: 1; filter: none; }
+.constelacion .c-votum { top: 10%; left: 6%; width: clamp(40px, 4vw, 56px); animation: flotar 7s ease-in-out infinite; }
+.constelacion .c-rumm { top: 45%; left: 42%; width: clamp(140px, 16vw, 220px); animation: flotar 9s ease-in-out infinite .5s; }
+.constelacion .c-marchigiano { top: 20%; right: 8%; width: clamp(110px, 12vw, 170px); animation: flotar 11s ease-in-out infinite 1s; }
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Cierre narrativo: eco serif del hero, cerrando el loop antes del contacto */
+.cierre { padding: clamp(5rem, 10vw, 8rem) var(--margen); background: var(--pergamino); text-align: center; }
+.cierre p { max-width: 24ch; margin-inline: auto; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.025em; line-height: 1.15; color: var(--tinta); font-variation-settings: 'opsz' 144, 'SOFT' 50; text-wrap: balance; }
+
 /* Artículos */
 .articulo header { padding: clamp(3.5rem, 8vw, 7rem) var(--margen); background: var(--oxford); }
 .articulo h1 { max-width: 13em; font-size: clamp(2.4rem, 5vw, 4.75rem); }
@@ -196,10 +226,14 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @media (max-width: 60rem) {
   .cabecera > nav, .cabecera > .boton { display: none; }
   .menu-movil { display: block; }
-  .trayectoria, .charlas, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
+  .trayectoria, .charlas, .sobre, .prensa, .diccionario { grid-template-columns: minmax(0, 1fr); }
   .fija { position: static; }
   .empresa-fila { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .empresa-meta { justify-content: flex-start; text-align: left; max-width: none; }
+  .constelacion { height: 5rem; }
+  .constelacion .c-votum { top: 20%; left: 4%; }
+  .constelacion .c-rumm { top: 50%; left: 36%; }
+  .constelacion .c-marchigiano { top: 25%; right: 4%; }
 }
 @media (max-width: 45rem) {
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -211,7 +245,7 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .franja { transition: none; }
-  .portada::before { animation: none; }
+  .portada::before, .constelacion .c-logo { animation: none; }
 }
 
 /* Páginas legales */

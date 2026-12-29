@@ -1,86 +1,85 @@
 // Todo el contenido editable de la portada está aquí.
 export const sitio = {
   nombre: 'Alejandro Martí',
-  titulo: 'Alejandro Martí, consultor, inversor y conferenciante',
+  titulo: 'Alejandro Martí — Asesoramiento, co-inversión y adquisición de pymes',
   descripcion:
-    'Ayuda a crecer a pequeñas empresas y emprendedores como consultor, socio o inversor. También da charlas sobre emprendimiento y finanzas. Alejandro Martí es CEO y cofundador de Votum Labs.',
+    'CEO y cofundador de Votum Labs. Asesoro, invierto y adquiero pequeñas y medianas empresas. Formación financiera, experiencia en rondas de inversión y cartera propia de tres compañías.',
   email: 'info@votumlabs.com', // Buzón corporativo. Cambiar si prefiere uno personal.
   linkedin: 'https://es.linkedin.com/in/alejandrommarti',
 };
 
 export const menu = [
-  ['colaborar', 'Colaborar'],
-  ['atascos', 'Pequeñas empresas'],
-  ['charlas', 'Charlas'],
-  ['empresas', 'Empresas'],
+  ['colaborar', 'Colaboración'],
+  ['atascos', 'Diagnóstico'],
+  ['diccionario', 'Diccionario'],
+  ['charlas', 'Ponencias'],
+  ['empresas', 'Cartera'],
   ['trayectoria', 'Trayectoria'],
-  ['sobre-mi', 'Sobre mí'],
 ];
 
-// Propuesta de servicios y temas: pendiente de validar por Alejandro.
-// Van de menor a mayor implicación, y el ancho de cada franja crece con ella.
+// Niveles de implicación, de menor a mayor. El ancho de cada franja crece con la implicación.
 export const formas = [
   {
     id: 'charla',
-    nombre: 'Doy una charla',
-    medida: 'Una hora',
-    texto: 'Para equipos, universidades, asociaciones y eventos. Hablo de emprender, de finanzas y de inversión con ejemplos de mis propias empresas.',
-    puntos: ['Conferencias', 'Mesas redondas y entrevistas', 'Sesiones para equipos y emprendedores'],
-    accion: 'Pedir una charla',
-    asunto: 'Una charla o conferencia',
-    guion: ['Evento y público', 'Fecha y ciudad', 'Tema que os interesa'],
+    nombre: 'Ponencia',
+    medida: 'Una sesión',
+    texto: 'Intervenciones para equipos directivos, universidades, asociaciones empresariales y eventos sectoriales. Exposición de casos reales sobre emprendimiento, estructura financiera y rondas de inversión.',
+    puntos: ['Conferencias y keynotes', 'Mesas redondas y entrevistas', 'Formación para equipos directivos y fundadores'],
+    accion: 'Solicitar una ponencia',
+    asunto: 'Solicitud de ponencia',
+    guion: ['Organización y perfil del público', 'Fecha, formato y ciudad', 'Enfoque o temática que os interesa'],
   },
   {
     id: 'consultoria',
-    nombre: 'Te asesoro',
-    medida: 'Unos meses',
-    texto: 'Para pequeñas empresas que han dejado de crecer y para emprendedores que empiezan. Miramos los números, elegimos qué hacer primero y lo ponemos en marcha.',
-    puntos: ['Control de gestión y tesorería', 'Plan de crecimiento', 'Preparación de rondas y financiación'],
-    accion: 'Pedir asesoramiento',
-    asunto: 'Consultoría para mi empresa',
-    guion: ['A qué se dedica la empresa', 'Cuántas personas sois', 'Qué os impide crecer'],
+    nombre: 'Asesoramiento',
+    medida: 'Varios meses',
+    texto: 'Para pymes con el crecimiento estancado y para fundadores en fase inicial. Diagnosticamos la cuenta de resultados, priorizamos las palancas financieras y operativas, y las ejecutamos contigo.',
+    puntos: ['Control de gestión y tesorería', 'Plan de crecimiento y rentabilización', 'Preparación de rondas y vehículos de financiación'],
+    accion: 'Solicitar asesoramiento',
+    asunto: 'Solicitud de asesoramiento',
+    guion: ['Actividad, sector y tamaño del equipo', 'Facturación aproximada y margen', 'Obstáculo principal al crecimiento'],
   },
   {
     id: 'socio',
-    nombre: 'Entro como socio',
+    nombre: 'Co-inversión',
     medida: 'Varios años',
-    texto: 'Si el proyecto encaja, puedo invertir en él o formar parte de la empresa. Aporto capital, experiencia financiera y trabajo.',
-    puntos: ['Inversión en empresas y proyectos', 'Entrada como socio', 'Participación en las decisiones'],
-    accion: 'Presentar mi proyecto',
-    asunto: 'Busco un socio o inversor',
-    guion: ['Qué hace la empresa y en qué momento está', 'Qué buscas en un socio', 'Web o enlace, si tienes'],
+    texto: 'Para proyectos con encaje estratégico, entro en el capital con una posición relevante y acompaño la gestión. Aporto capital, red de contactos y experiencia en operaciones y estructura societaria.',
+    puntos: ['Entrada en el capital con posición significativa', 'Participación en consejo y gobernanza', 'Acompañamiento operativo y financiero'],
+    accion: 'Proponer una operación',
+    asunto: 'Propuesta de co-inversión',
+    guion: ['Actividad, fase y tesis de inversión', 'Ronda prevista, tamaño y valoración objetivo', 'Enlace a dossier o deck, si disponible'],
   },
   {
     id: 'compra',
-    nombre: 'Compro tu empresa',
-    medida: 'La empresa entera',
-    texto: 'Si quieres vender, no tienes relevo o crees que tu negocio necesita otra etapa, hablemos con calma y discreción.',
-    puntos: ['Compra total o de una parte', 'Relevo cuando el dueño se retira', 'Transición acordada contigo'],
-    accion: 'Hablar de una venta',
-    asunto: 'Quiero hablar de la venta de mi empresa',
-    guion: ['Sector y zona', 'Por qué te planteas vender', 'Cómo prefieres que te contacte'],
+    nombre: 'Adquisición',
+    medida: 'Transmisión completa',
+    texto: 'Para empresas en relevo generacional, propietarios sin sucesión o negocios que requieren una nueva etapa. Analizamos la operación con confidencialidad, rigor técnico y respeto por el equipo y la marca.',
+    puntos: ['Compra total o adquisición parcial', 'Relevo generacional ordenado', 'Transición acordada con el equipo y la dirección'],
+    accion: 'Explorar una operación',
+    asunto: 'Exploración de operación de M&A',
+    guion: ['Sector, actividad y localización', 'Motivo de la transmisión y horizonte temporal', 'Canal de contacto preferido y nivel de confidencialidad'],
   },
 ];
 
 export const atascos = [
-  ['Vendo más, pero no queda dinero', 'Buscamos dónde se va: márgenes, cobros, existencias o gastos que crecieron sin que nadie los mirara.'],
-  ['Todo pasa por mí', 'Ordenamos quién decide qué, para que la empresa avance también cuando tú no estás.'],
-  ['Necesito financiación y no sé cuál', 'Calculamos cuánto hace falta y para qué, y preparamos la conversación con el banco o los inversores.'],
-  ['No sé si seguir, cambiar o vender', 'Ponemos cada opción en números para que decidas con datos, no por cansancio.'],
+  ['Vendemos más, pero no queda caja', 'Analizamos la cuenta de resultados: estructura de márgenes, ciclo de cobro, rotación de existencias y partidas de gasto que han escalado sin control.'],
+  ['Todo pasa por mí', 'Redefinimos la delegación operativa y el cuadro de decisiones para que la compañía siga avanzando sin depender del fundador.'],
+  ['Necesitamos financiación y no sabemos cuál', 'Dimensionamos la necesidad real de capital, elegimos el instrumento adecuado (deuda bancaria, pública, convertibles o equity) y preparamos la negociación.'],
+  ['No sabemos si continuar, pivotar o vender', 'Modelamos cada escenario con sus cifras y riesgos para que la decisión se tome con datos financieros, no por agotamiento.'],
 ];
 
 export const charlas = [
-  ['Lo que nadie te cuenta de una ronda de inversión', 'Cómo se prepara, qué te preguntan y qué cambia después de cerrarla.'],
-  ['Finanzas para quien no quiere ser financiero', 'Los pocos números que todo emprendedor debería mirar cada semana.'],
-  ['De auxiliar administrativo a CEO', 'Diez años dentro de una empresa antes de fundar la mía, y lo que aprendí en cada puesto.'],
-  ['Cambiar de rumbo sin perder la empresa', 'Cómo Votum pasó de startup de cannabinoides a laboratorio biotecnológico.'],
+  ['Lo que no te cuentan antes de levantar una ronda', 'Preparación del deck, estructura de la mesa de inversores, due diligence y qué cambia en la gobernanza una vez cerrada.'],
+  ['Finanzas esenciales para fundadores no financieros', 'Los indicadores mínimos que todo emprendedor debería monitorizar cada semana: tesorería, margen operativo, runway y burn rate.'],
+  ['De auxiliar administrativo a CEO', 'Diez años de recorrido operativo dentro de una pyme industrial antes de fundar mi primera compañía, y lo que aprendí en cada rol.'],
+  ['Pivotar sin perder la compañía', 'El caso Votum: de startup especializada en cannabinoides a laboratorio biotecnológico, manteniendo equipo, capital y confianza del accionariado.'],
 ];
 
 export const votum = {
   url: 'https://votumlabs.com/',
   cargo: 'CEO y cofundador',
   texto:
-    'Laboratorio biotecnológico que formula productos de salud y bienestar para personas y animales, y los lleva hasta la farmacia y la clínica veterinaria. Lo fundé en 2021 con Borja Vera.',
+    'Laboratorio biotecnológico especializado en formulación de productos de salud y bienestar para personas y animales, con distribución en farmacia y clínica veterinaria. Compañía fundada en 2021 junto a Borja Vera y participada por family offices tras la ronda Pre-Serie A de 2026.',
   // Fuentes: El Referente (13/11/2026) y votumlabs.com (19/06/2025).
   datos: [
     ['+2.000', 'farmacias españolas venden Cronidol'],
@@ -98,8 +97,10 @@ export const otras = [
     ancho: 600,
     alto: 94,
     cargo: 'Cofundador',
+    sector: 'Ropa técnica deportiva',
+    anio: 'Desde 2024',
     texto:
-      'Ropa técnica de running y trail. Las siglas son una declaración: Running Under Major Meaning. Correr es algo más que sumar kilómetros.',
+      'Marca de ropa técnica de running y trail. Las siglas responden a una declaración de intenciones: Running Under Major Meaning. Posicionamiento premium en el segmento deportivo.',
     url: 'https://rummclub.com/',
   },
   {
@@ -109,20 +110,31 @@ export const otras = [
     ancho: 348,
     alto: 69,
     cargo: 'Cofundador',
+    sector: 'Focaccería artesana',
+    anio: 'Desde 2023',
     texto:
-      'Focaccia artesanal en el centro de Murcia, con el oficio y la hospitalidad de la región italiana de Le Marche. Si lo hacemos, lo hacemos bien.',
+      'Focaccería artesana en el centro de Murcia, con oficio y hospitalidad italianos trasladados de la región de Le Marche. Negocio con unidad única y planes de expansión regional.',
     url: 'https://il-marchigiano.com/',
   },
 ];
 
+// Pequeño diccionario crítico: frases habituales en pymes estancadas, con su lectura financiera real.
+export const diccionario = [
+  ['«Vendemos más que nunca»', 'Variación de ingresos. No dice nada del margen bruto, del circulante ni del flujo de caja operativo. Son cifras independientes.'],
+  ['«El año que viene lo arreglamos»', 'Mecanismo clásico de aplazamiento. Una decisión que se posterga doce meses suele convertirse en una decisión forzada por la caja.'],
+  ['«Estamos cerca de cerrar la ronda»', 'Hasta que el dinero no está en la cuenta y el pacto firmado, la ronda sigue abierta. Planificar sobre esa expectativa compromete la tesorería.'],
+  ['«Es que yo tengo que estar en todo»', 'Concentración de decisiones en el fundador. Diagnóstico habitual del cuello de botella que impide escalar la operación.'],
+  ['«No podemos vender, es nuestra marca»', 'Posición legítima. También suele significar que no se ha realizado una valoración seria del negocio ni de su perímetro de transmisión.'],
+];
+
 // Fuentes: su perfil de LinkedIn (2011 a 2021), Cesgar y Madrid Actual (premio de 2026), votumlabs.com/we-are-votum, Contxto, El Referente, MuyPymes, Murcia.com.
 export const trayectoria = [
-  ['2011', 'Empiezo desde abajo', 'Entro como auxiliar administrativo en Malofe, fabricante de envases metálicos, mientras estudio ADE en la Universidad de Murcia.'],
-  ['2019', 'Director financiero', 'Tras pasar por contabilidad y control financiero, asumo la dirección financiera de Malofe. La completo con un curso superior en el Colegio de Economistas de la Región de Murcia.'],
-  ['2021', 'Nace Votum', 'Borja Vera y yo fundamos la compañía en Murcia, entonces con el nombre de Votum World.'],
-  ['2023', 'Primer paso en América', 'Abrimos filial en México y colaboramos con la Universidad de Murcia, la UCAM y el IMIB.'],
-  ['2025', 'Dos premios y el sello B Corp', 'Recibo el Premio Jóvenes Empresarios de AJE y CaixaBank, y Votum Labs es elegida Mejor Startup de la Región de Murcia en los premios de Banco Sabadell. Superamos los 550.000 € de financiación privada.'],
-  ['2026', 'De startup a laboratorio', 'Votum Labs cierra una ronda Pre-Serie A de 1,2 millones, con family offices de la Región de Murcia, para crecer en Europa y México. En diciembre recibo el premio al Mejor Emprendedor en los XIX Premios Pyme de Expansión e IFEMA Madrid.'],
+  ['2011', 'Primer puesto operativo', 'Incorporación como auxiliar administrativo en Malofe, fabricante de envases metálicos, compatibilizándolo con los estudios de ADE en la Universidad de Murcia.'],
+  ['2019', 'Dirección financiera', 'Tras recorrer contabilidad y control de gestión, asumo la dirección financiera de Malofe. Formación complementaria en el Colegio de Economistas de la Región de Murcia.'],
+  ['2021', 'Constitución de Votum', 'Fundación de la compañía en Murcia junto a Borja Vera, bajo la denominación inicial Votum World.'],
+  ['2023', 'Expansión en Latinoamérica', 'Apertura de filial en México e inicio de colaboraciones de I+D con la Universidad de Murcia, la UCAM y el IMIB.'],
+  ['2025', 'Reconocimientos y certificación B Corp', 'Premio Jóvenes Empresarios de AJE y CaixaBank, Mejor Startup de la Región de Murcia en los Premios Empresa del Año de Banco Sabadell y superación de los 550.000 € de financiación privada acumulada.'],
+  ['2026', 'Pre-Serie A y consolidación', 'Cierre de la ronda Pre-Serie A por 1,2 M€, con entrada de family offices de la Región de Murcia, para la expansión en Europa y México. Premio al Mejor Emprendedor en los XIX Premios Pyme de Expansión e IFEMA Madrid.'],
 ];
 
 export const prensa = [
