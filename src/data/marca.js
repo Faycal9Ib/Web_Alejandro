@@ -37,11 +37,12 @@ export const marca = {
   logo: {
     titular: 'Isotipo y marca verbal',
     cuerpo:
-      'El isotipo es un cuadrado de tela Oxford con una "A" blanca encima. Funciona a 16 px (favicon) y a cualquier escala. La marca horizontal añade la firma "Alejandro Martí" a la derecha; se usa cuando hace falta explicar el isotipo.',
+      'El isotipo es un monograma serif de "AM" entrelazadas, en blanco sobre tela Oxford tinta. Para tamaños pequeños (favicon, pestaña del navegador) se usa la versión simplificada: solo las patas y la "A" central. La marca horizontal añade la firma "Alejandro Martí" a la derecha.',
     reglas: [
       'Respira: el isotipo lleva un margen libre de al menos media altura por cada lado.',
-      'No lo gires, no lo deformes, no cambies el orden de la "A" y las rayas.',
-      'En fondos oscuros, usa la variante blanca; nunca en gris plano.',
+      'Por debajo de 32 px, usa la versión simplificada (favicon); el monograma entrelazado se pierde en detalle.',
+      'No lo gires, no lo deformes, no cambies la relación entre la "A" y las patas de la "M".',
+      'En fondos claros, usa el bloque tinta completo como está; nunca pongas el monograma blanco directamente sobre blanco.',
     ],
   },
   iconos: [
