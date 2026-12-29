@@ -51,19 +51,57 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @keyframes tejer { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 .retrato { grid-area: 1 / 1; width: min(100%, 44rem); max-height: min(43rem, calc(100svh - 6rem)); object-fit: contain; object-position: left bottom; }
 .portada-texto { grid-area: 1 / 2; align-self: center; max-width: 46rem; padding: 3rem var(--margen) 3rem 1rem; }
+.portada h1 { font-size: clamp(2.6rem, 4.1vw, 4.5rem); }
 .portada-texto p { max-width: 34rem; margin-top: 1.75rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.5; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2.25rem; }
 .portada :focus-visible, .contacto :focus-visible { outline-color: #fff; }
 
-/* Consultoría y charlas */
-.consultoria, .charlas { padding: var(--aire) var(--margen); }
-.consultoria h2 { max-width: 14em; }
-.publicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.publicos h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); }
-.publicos p { max-width: 34rem; margin-top: .75rem; font-size: 1.1875rem; }
-.publicos ul { margin-block: 1.5rem 2rem; }
-.publicos li { padding-left: 1.25rem; background: linear-gradient(var(--azul-raya), var(--azul-raya)) 0 .45em / .3rem 1em no-repeat; font-weight: 600; }
-.publicos li + li { margin-top: .6rem; }
+/* Colaborar: las rayas de la camisa, más anchas cuanto mayor es la implicación */
+.colaborar { padding-top: var(--aire); }
+.colaborar h2 { padding-inline: var(--margen); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.franjas { display: flex; min-height: 36rem; }
+.franja { position: relative; flex: 0 0 var(--ancho); overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .1, 1); }
+.franja[open] { flex-grow: 1; }
+.franja-charla { --ancho: 5.5rem; background: #eaf1fb; }
+.franja-consultoria { --ancho: 7rem; background: var(--oxford); }
+.franja-socio { --ancho: 8.5rem; background: var(--azul); color: #fff; }
+.franja-compra { --ancho: 10rem; background: var(--tinta); color: #fff; }
+.franja summary { display: flex; flex-direction: column; justify-content: center; gap: .25rem; cursor: pointer; list-style: none; }
+.franja summary::-webkit-details-marker { display: none; }
+.franja summary:focus-visible { outline-color: currentColor; outline-offset: -8px; }
+.nombre { font-size: 1.625rem; font-stretch: 112%; font-weight: 680; letter-spacing: -.02em; line-height: 1.1; }
+.franja[open] summary { padding: 3rem clamp(2rem, 5vw, 5rem) 0; }
+.franja[open] .nombre { font-size: clamp(2.25rem, 4.4vw, 4.25rem); white-space: nowrap; }
+.medida { font-size: 1.125rem; }
+.franja-texto { width: 34rem; max-width: 100%; box-sizing: content-box; padding: 1.75rem clamp(2rem, 5vw, 5rem) 3rem; }
+.franja-texto p { font-size: 1.1875rem; }
+.franja-texto ul { margin-block: 1.5rem 2rem; }
+.franja-texto li { padding-left: 1.25rem; background: linear-gradient(currentColor, currentColor) 0 .45em / .3rem 1em no-repeat; font-weight: 600; }
+.franja-texto li + li { margin-top: .6rem; }
+.franja-socio .boton, .franja-compra .boton { background: #fff; color: var(--tinta); }
+.franja-socio .boton:hover, .franja-compra .boton:hover { background: var(--oxford); }
+.franja-socio .boton:focus-visible, .franja-compra .boton:focus-visible { outline-color: #fff; }
+@media (min-width: 60.01rem) {
+  .franja:not([open]) summary { position: absolute; inset: 0; padding: 3rem 0; writing-mode: vertical-rl; }
+  .franja:not([open]) summary:hover .nombre { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+}
+@media (max-width: 60rem) {
+  .franjas { display: block; min-height: 0; }
+  .franja summary, .franja[open] summary { padding: 1.5rem var(--margen); }
+  .franja[open] .nombre { font-size: 1.875rem; white-space: normal; }
+  .franja-socio summary { padding-block: 2rem; }
+  .franja-compra summary { padding-block: 2.5rem; }
+  .franja-texto { box-sizing: border-box; width: auto; max-width: 40rem; padding: 0 var(--margen) 2.5rem; }
+}
+
+/* Pequeñas empresas y charlas */
+.atascos, .charlas { padding: var(--aire) var(--margen); }
+.atascos h2 { max-width: 15em; }
+.atascos dl { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.atascos dl div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: .5rem clamp(2rem, 5vw, 5rem); align-items: baseline; }
+.atascos dl div + div { margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+.atascos dt { color: var(--azul); font-size: clamp(1.5rem, 3.2vw, 3rem); font-stretch: 112%; font-weight: 650; letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; }
+.atascos dd { max-width: 34rem; font-size: 1.125rem; }
 .charlas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--tinta); color: #fff; }
 .charlas .fija p { max-width: 28rem; margin-top: 1.5rem; }
 .charlas .boton { margin-top: 2rem; }
@@ -158,11 +196,12 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .portada-texto { grid-area: 1 / 1; padding: 2.75rem var(--margen) 2rem; }
   .retrato { grid-area: 2 / 1; width: 92%; max-height: none; }
-  .pareja, .publicos, .ideas ul, .votum dl { grid-template-columns: minmax(0, 1fr); }
+  .pareja, .atascos dl div, .ideas ul, .votum dl { grid-template-columns: minmax(0, 1fr); }
   .trayectoria li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .franja { transition: none; }
   .portada::before { animation: none; }
 }
 

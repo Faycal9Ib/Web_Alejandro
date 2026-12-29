@@ -50,6 +50,14 @@ try {
   await p.locator('.aviso', { hasText: 'copiada' }).waitFor({ timeout: 5000 });
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), 'info@votumlabs.com');
 
+  // Franjas: al abrir una se cierra la otra, y siempre queda una abierta en escritorio.
+  for (const id of ['charla', 'socio', 'compra', 'compra', 'consultoria']) {
+    await p.locator(`.franja-${id} summary`).click();
+    assert.equal(await p.locator('.franja[open]').count(), 1);
+    assert.ok(await p.locator(`.franja-${id} .boton`).isVisible());
+    await p.locator('#colaborar').screenshot({ path: `capturas/franja-${id}.png` });
+  }
+
   const m = await abrir('/', 390);
   await m.locator('.menu-movil summary').click();
   await m.locator('.menu-movil a', { hasText: 'Trayectoria' }).click();
@@ -61,7 +69,7 @@ try {
   assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length), 0);
 
   assert.deepEqual(errores, []);
-  console.log('Todo correcto: 7 páginas en 6 anchos, imágenes, anclas, copiar correo, menú móvil y sin cookies.');
+  console.log('Todo correcto: 7 páginas en 6 anchos, imágenes, anclas, franjas, copiar correo, menú móvil y sin cookies.');
 } finally {
   await navegador.close();
   await servidor.stop();

@@ -1,38 +1,72 @@
 // Todo el contenido editable de la portada está aquí.
 export const sitio = {
   nombre: 'Alejandro Martí',
-  titulo: 'Alejandro Martí, consultor y conferenciante de emprendimiento y finanzas',
+  titulo: 'Alejandro Martí, consultor, inversor y conferenciante',
   descripcion:
-    'Consultoría para empresas y emprendedores, y conferencias sobre emprendimiento, finanzas e inversión. Alejandro Martí es CEO y cofundador de Votum Labs.',
+    'Ayuda a crecer a pequeñas empresas y emprendedores como consultor, socio o inversor. También da charlas sobre emprendimiento y finanzas. Alejandro Martí es CEO y cofundador de Votum Labs.',
   email: 'info@votumlabs.com', // Buzón corporativo. Cambiar si prefiere uno personal.
   linkedin: 'https://es.linkedin.com/in/alejandrommarti',
 };
 
 export const menu = [
-  ['consultoria', 'Consultoría'],
+  ['colaborar', 'Colaborar'],
+  ['atascos', 'Pequeñas empresas'],
   ['charlas', 'Charlas'],
   ['empresas', 'Empresas'],
   ['trayectoria', 'Trayectoria'],
   ['sobre-mi', 'Sobre mí'],
-  ['prensa', 'Prensa'],
 ];
 
 // Propuesta de servicios y temas: pendiente de validar por Alejandro.
-export const consultoria = [
+// Van de menor a mayor implicación, y el ancho de cada franja crece con ella.
+export const formas = [
   {
-    para: 'Si diriges una empresa',
-    texto: 'Revisamos juntos los números y las decisiones que dependen de ellos: qué da dinero, qué lo consume y qué conviene hacer primero.',
-    temas: ['Control de gestión y tesorería', 'Plan financiero y de crecimiento', 'Búsqueda de financiación'],
+    id: 'charla',
+    nombre: 'Doy una charla',
+    medida: 'Una hora',
+    texto: 'Para equipos, universidades, asociaciones y eventos. Hablo de emprender, de finanzas y de inversión con ejemplos de mis propias empresas.',
+    puntos: ['Conferencias', 'Mesas redondas y entrevistas', 'Sesiones para equipos y emprendedores'],
+    accion: 'Pedir una charla',
+    asunto: 'Una charla o conferencia',
+    guion: ['Evento y público', 'Fecha y ciudad', 'Tema que os interesa'],
+  },
+  {
+    id: 'consultoria',
+    nombre: 'Te asesoro',
+    medida: 'Unos meses',
+    texto: 'Para pequeñas empresas que han dejado de crecer y para emprendedores que empiezan. Miramos los números, elegimos qué hacer primero y lo ponemos en marcha.',
+    puntos: ['Control de gestión y tesorería', 'Plan de crecimiento', 'Preparación de rondas y financiación'],
+    accion: 'Pedir asesoramiento',
     asunto: 'Consultoría para mi empresa',
-    accion: 'Consultar por mi empresa',
+    guion: ['A qué se dedica la empresa', 'Cuántas personas sois', 'Qué os impide crecer'],
   },
   {
-    para: 'Si estás emprendiendo',
-    texto: 'Te ayudo a pasar de la idea a un negocio que se sostenga, y a llegar preparado a la reunión con quien puede invertir en él.',
-    temas: ['Modelo de negocio y primeros números', 'Preparación de una ronda de inversión', 'Decisiones difíciles, como cambiar de rumbo'],
-    asunto: 'Orientación para mi proyecto',
-    accion: 'Consultar por mi proyecto',
+    id: 'socio',
+    nombre: 'Entro como socio',
+    medida: 'Varios años',
+    texto: 'Si el proyecto encaja, puedo invertir en él o formar parte de la empresa. Aporto capital, experiencia financiera y trabajo.',
+    puntos: ['Inversión en empresas y proyectos', 'Entrada como socio', 'Participación en las decisiones'],
+    accion: 'Presentar mi proyecto',
+    asunto: 'Busco un socio o inversor',
+    guion: ['Qué hace la empresa y en qué momento está', 'Qué buscas en un socio', 'Web o enlace, si tienes'],
   },
+  {
+    id: 'compra',
+    nombre: 'Compro tu empresa',
+    medida: 'La empresa entera',
+    texto: 'Si quieres vender, no tienes relevo o crees que tu negocio necesita otra etapa, hablemos con calma y discreción.',
+    puntos: ['Compra total o de una parte', 'Relevo cuando el dueño se retira', 'Transición acordada contigo'],
+    accion: 'Hablar de una venta',
+    asunto: 'Quiero hablar de la venta de mi empresa',
+    guion: ['Sector y zona', 'Por qué te planteas vender', 'Cómo prefieres que te contacte'],
+  },
+];
+
+export const atascos = [
+  ['Vendo más, pero no queda dinero', 'Buscamos dónde se va: márgenes, cobros, existencias o gastos que crecieron sin que nadie los mirara.'],
+  ['Todo pasa por mí', 'Ordenamos quién decide qué, para que la empresa avance también cuando tú no estás.'],
+  ['Necesito financiación y no sé cuál', 'Calculamos cuánto hace falta y para qué, y preparamos la conversación con el banco o los inversores.'],
+  ['No sé si seguir, cambiar o vender', 'Ponemos cada opción en números para que decidas con datos, no por cansancio.'],
 ];
 
 export const charlas = [
@@ -100,5 +134,3 @@ export const prensa = [
   ['Contxto', 'noviembre de 2023', 'Votum World lleva su tecnología a Latinoamérica (en inglés)', 'https://www.contxto.com/en/startups/votum-world-brings-its-cbd-technology-to-latin-america/'],
   ['Emprendedores', 'entrevista', 'Conversación con los fundadores de Votum World', 'https://emprendedores.es/startups/votum-world-entrevista/'],
 ];
-
-export const motivos = ['Consultoría para mi empresa', 'Orientación para mi proyecto', 'Una charla o conferencia', 'Prensa u otro asunto'];

@@ -1,6 +1,6 @@
 # Web de Alejandro Martí
 
-Web para presentar a Alejandro Martí como consultor y conferenciante. Estática, hecha con [Astro](https://astro.build). Sin cookies, sin analítica y sin servicios externos.
+Web para presentar a Alejandro Martí como consultor, inversor y conferenciante. Estática, hecha con [Astro](https://astro.build). Sin cookies, sin analítica y sin servicios externos.
 
 ## Uso
 
@@ -34,7 +34,7 @@ Solo fotos enviadas por Alejandro y con permiso del fotógrafo y de quien aparez
 
 ## Pendiente de validar por Alejandro
 
-- Servicios de consultoría y títulos de las charlas: son propuestas. También los eventos citados (BIOSPAIN, WaykUP y AJE).
+- Formas de colaborar (charla, asesoría, socio y compra), textos para pequeñas empresas y títulos de las charlas: son propuestas. También los eventos citados (BIOSPAIN, WaykUP y AJE).
 - Cargo: usamos CEO, como LinkedIn, Cesgar y Madrid Actual (diciembre de 2026). votumlabs.com y otros medios dicen CoCEO, junto a Borja Vera.
 - RUMM: figura como cofundador. El borrador decía también CFO, sin otra fuente.
 - Cifras: ronda de 1,2 M€ (otra fuente dice 1,1) y más de 2.000 farmacias (otra dice más de 700).

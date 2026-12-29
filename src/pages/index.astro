@@ -1,25 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { sitio, consultoria, charlas, votum, otras, trayectoria, prensa, motivos } from '../data/sitio.js';
+import { sitio, formas, atascos, charlas, votum, otras, trayectoria, prensa } from '../data/sitio.js';
 import { articulos } from '../data/articulos.js';
 // Fotos opcionales: si el archivo no está en src/fotos/, el hueco no aparece.
 const archivos = import.meta.glob('../fotos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
 const foto = (nombre) => Object.entries(archivos).find(([ruta]) => ruta.split('/').pop().startsWith(nombre + '.'))?.[1];
 const ponencia = foto('ponencia');
 const running = foto('running');
-const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('Para Alejandro Martí: ' + asunto)}`;
+const correo = ({ asunto, guion }) =>
+  `mailto:${sitio.email}?subject=${encodeURIComponent('Para Alejandro Martí: ' + asunto)}&body=${encodeURIComponent('Hola, Alejandro:\r\n\r\n' + guion.map((g) => `${g}: `).join('\r\n\r\n'))}`;
 ---
 <Base>
   <section class="portada">
     <div class="portada-texto">
-      <h1>Ayudo a crecer a empresas y emprendedores</h1>
+      <h1>Ayudo a crecer a pequeñas empresas, a veces desde dentro</h1>
       <p>
         Soy Alejandro Martí, CEO de Votum Labs. Vengo de las finanzas, he cerrado rondas de inversión y he
-        cofundado tres empresas. Comparto lo aprendido como consultor y como conferenciante.
+        cofundado tres empresas. Puedo asesorarte, entrar como socio o comprar tu negocio.
       </p>
       <div class="acciones">
-        <a class="boton claro" href="#contacto">Cuéntame tu caso</a>
+        <a class="boton claro" href="#colaborar">Ver cómo puedo ayudarte</a>
         <a class="enlace" href="#charlas">Ver las charlas</a>
       </div>
     </div>
@@ -27,18 +28,27 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
       alt="Alejandro Martí sonríe, con gafas y camisa de rayas azules" />
   </section>
 
-  <section id="consultoria" class="consultoria" aria-labelledby="t-consultoria">
-    <h2 id="t-consultoria">Consultoría de alguien que también paga nóminas</h2>
-    <div class="publicos">
-      {consultoria.map((c) => (
-        <article>
-          <h3>{c.para}</h3>
-          <p>{c.texto}</p>
-          <ul>{c.temas.map((t) => <li>{t}</li>)}</ul>
-          <a class="boton" href={correo(c.asunto)}>{c.accion}</a>
-        </article>
+  <section id="colaborar" class="colaborar" aria-labelledby="t-colaborar">
+    <h2 id="t-colaborar">¿Cuánto quieres que me implique?</h2>
+    <div class="franjas">
+      {formas.map((f) => (
+        <details name="implicacion" class={`franja franja-${f.id}`} open={f.id === 'consultoria'}>
+          <summary><span class="nombre">{f.nombre}</span><span class="medida">{f.medida}</span></summary>
+          <div class="franja-texto">
+            <p>{f.texto}</p>
+            <ul>{f.puntos.map((t) => <li>{t}</li>)}</ul>
+            <a class="boton" href={correo(f)}>{f.accion}</a>
+          </div>
+        </details>
       ))}
     </div>
+  </section>
+
+  <section id="atascos" class="atascos" aria-labelledby="t-atascos">
+    <h2 id="t-atascos">Cuando una pequeña empresa deja de crecer, suele sonar así</h2>
+    <dl>
+      {atascos.map(([frase, texto]) => <div><dt>«{frase}»</dt><dd>{texto}</dd></div>)}
+    </dl>
   </section>
 
   <section id="charlas" class="charlas" aria-labelledby="t-charlas">
@@ -46,7 +56,7 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
       <h2 id="t-charlas">Charlas sobre emprender, finanzas e inversión</h2>
       <p>Para empresas, universidades, asociaciones y eventos. He participado en BIOSPAIN 2026, WaykUP 2025 y encuentros de AJE Región de Murcia.</p>
       {ponencia && <Image class="foto-seccion" src={ponencia} widths={[480, 960]} sizes="(max-width: 60rem) 90vw, 36vw" alt="Alejandro Martí durante una ponencia" />}
-      <a class="boton claro" href={correo('Una charla o conferencia')}>Pedir una charla</a>
+      <a class="boton claro" href={correo(formas[0])}>Pedir una charla</a>
     </div>
     <ul>
       {charlas.map(([titulo, texto]) => <li><h3>{titulo}</h3><p>{texto}</p></li>)}
@@ -140,8 +150,8 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
 
   <section id="contacto" class="contacto" aria-labelledby="t-contacto">
     <h2 id="t-contacto">Hablemos</h2>
-    <p>Elige un motivo y se abrirá tu correo con el asunto ya escrito.</p>
-    <ul>{motivos.map((m) => <li><a class="boton claro" href={correo(m)}>{m}</a></li>)}</ul>
+    <p>Elige un motivo y se abrirá tu correo con un guion para rellenar. No hace falta que envíes documentos confidenciales todavía.</p>
+    <ul>{formas.map((f) => <li><a class="boton claro" href={correo(f)}>{f.accion}</a></li>)}</ul>
     <p class="directo">
       También puedes escribir a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
       <button type="button" data-copiar={sitio.email}>Copiar dirección</button>
@@ -152,6 +162,13 @@ const correo = (asunto) => `mailto:${sitio.email}?subject=${encodeURIComponent('
 </Base>
 
 <script>
+  // En escritorio siempre queda una franja abierta, para que la composición no se vacíe.
+  document.querySelectorAll<HTMLDetailsElement>('.franja').forEach((franja) => {
+    franja.querySelector('summary')!.addEventListener('click', (e) => {
+      if (franja.open && matchMedia('(min-width: 60.01rem)').matches) e.preventDefault();
+    });
+  });
+
   const boton = document.querySelector<HTMLButtonElement>('[data-copiar]')!;
   const aviso = document.querySelector('.aviso')!;
   boton.addEventListener('click', async () => {
