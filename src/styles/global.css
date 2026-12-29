@@ -1,54 +1,75 @@
-/* Sistema gráfico de Alejandro Martí. Tinta como color principal; el azul oxford pasa a acento. */
+/* Sistema gráfico de Alejandro Martí. Lenguaje visual estilo Apple HIG sobre identidad tinta/azul. */
 :root {
+  /* Marca */
   --tinta: #0e2240;
   --tinta-raya: #172e56;
-  --azul: #1f55a8;
-  --azul-raya: #2a63ba;
   --oxford: #c4d8f2;
-  --pergamino: #f1ecd9;
-  --pergamino-tenue: #f7f3e4;
+  /* Paleta Apple */
+  --azul: #0071e3;             /* botón primario Apple */
+  --azul-raya: #0a7cef;
+  --azul-claro: #2997ff;       /* enlace sobre fondo oscuro */
+  --apple-link: #06c;          /* enlace sobre fondo claro */
+  --apple-off: #f5f5f7;        /* fondo secundario de secciones */
+  --apple-black: #1d1d1f;      /* negro Apple */
+  --apple-gris: #6e6e73;       /* gris secundario */
+  --apple-gris-claro: #86868b;
+  --apple-line: #d2d2d7;       /* separadores */
   --blanco: #fff;
-  --gris: #4b5a72;
-  --sans: 'Mona Sans Variable', system-ui, sans-serif;
-  --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --gris: #6e6e73;             /* alias para Apple gris */
+  /* Tipografía nativa Apple con fallbacks */
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Inter', 'Mona Sans Variable', system-ui, sans-serif;
+  --serif: 'New York', 'Fraunces Variable', 'Charter', Georgia, 'Times New Roman', serif;
   --margen: clamp(1.25rem, 5vw, 5rem);
   --aire: clamp(4.5rem, 10vw, 9rem);
+  --radio: 18px;
+  --radio-grande: 28px;
+  --pildora: 980px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--blanco); color: var(--tinta); font: 400 1.0625rem/1.6 var(--sans); }
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanco); color: var(--apple-black); font: 400 1.0625rem/1.52 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2 { font-family: var(--serif); font-weight: 560; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; font-variation-settings: 'opsz' 144, 'SOFT' 50; }
-h1 { font-size: clamp(2.8rem, 5.6vw, 5.8rem); }
-h2 { font-size: clamp(2.1rem, 4vw, 3.8rem); }
-h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
-:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 2px; }
-::selection { background: var(--oxford); color: var(--tinta); }
+h1, h2 { font-family: var(--sans); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.5rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); letter-spacing: -.035em; }
+h3 { font-family: var(--sans); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--azul) 25%, transparent); color: var(--apple-black); }
 
-.boton { display: inline-flex; align-items: center; min-height: 2.875rem; padding: .5rem 1.25rem; border-radius: 99px; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; }
-.boton:hover { background: var(--azul); }
-.boton.claro { background: #fff; color: var(--tinta); }
-.boton.claro:hover { background: var(--oxford); }
-.enlace { display: inline-block; padding-block: .5rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 2px; }
-.enlace:hover { text-decoration-thickness: 4px; }
-.saltar { position: fixed; z-index: 9; top: .5rem; left: .5rem; padding: .75rem 1rem; background: #fff; transform: translateY(-200%); }
+/* Botón píldora Apple */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.4rem; border-radius: var(--pildora); background: var(--azul); color: #fff; font-weight: 400; font-size: 1.0625rem; text-decoration: none; transition: background .2s; }
+.boton:hover { background: #0077ed; }
+.boton.claro { background: #fff; color: var(--apple-black); }
+.boton.claro:hover { background: var(--apple-off); }
+.boton.contorno { background: transparent; color: var(--azul); border: 1px solid var(--azul); }
+.boton.contorno:hover { background: color-mix(in srgb, var(--azul) 10%, transparent); }
+
+/* Enlace Apple con chevron */
+.enlace { display: inline-flex; align-items: center; gap: .15em; color: var(--apple-link); font-weight: 400; text-decoration: none; padding-block: .25rem; }
+.enlace::after { content: '›'; font-weight: 300; font-size: 1.4em; line-height: 1; transition: transform .25s; display: inline-block; margin-top: -.08em; }
+.enlace:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.enlace:hover::after { transform: translateX(.2em); }
+
+.saltar { position: fixed; z-index: 9; top: .5rem; left: .5rem; padding: .75rem 1rem; border-radius: var(--radio); background: #fff; color: var(--apple-black); transform: translateY(-200%); }
 .saltar:focus { transform: none; }
 
-.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; padding-inline: var(--margen); background: #fff; border-bottom: 1px solid rgba(14, 34, 64, .08); }
-.firma { display: inline-flex; align-items: center; gap: .75rem; margin-right: auto; color: var(--tinta); text-decoration: none; }
-.firma img { display: block; width: 36px; height: 36px; border-radius: 4px; }
-.firma span { font-stretch: 112%; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em; }
-.cabecera > nav { display: flex; gap: 1.75rem; }
-.cabecera nav a { padding-block: .5rem; font-size: 1rem; text-decoration: none; }
-.cabecera nav a:hover { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px; }
+/* Cabecera estilo apple.com: sticky con backdrop blur */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.5rem; min-height: 2.75rem; padding-inline: var(--margen); background: rgba(255, 255, 255, .72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: .875rem; }
+.firma { display: inline-flex; align-items: center; gap: .55rem; margin-right: auto; color: var(--apple-black); text-decoration: none; }
+.firma img { display: block; width: 24px; height: 24px; border-radius: 6px; }
+.firma span { font-weight: 600; font-size: .9375rem; letter-spacing: -.01em; }
+.cabecera > nav { display: flex; gap: 1.5rem; }
+.cabecera nav a { padding-block: .4rem; font-size: .8125rem; color: var(--apple-black); opacity: .88; text-decoration: none; transition: opacity .15s; }
+.cabecera nav a:hover { opacity: 1; }
+.cabecera > .boton { min-height: 2rem; padding: .25rem .9rem; font-size: .8125rem; }
 .menu-movil { display: none; }
-.menu-movil summary { padding: .625rem 1rem; border-radius: 99px; background: var(--tinta); color: #fff; font-weight: 600; cursor: pointer; list-style: none; }
+.menu-movil summary { padding: .4rem .85rem; border-radius: var(--pildora); background: var(--azul); color: #fff; font-weight: 400; font-size: .8125rem; cursor: pointer; list-style: none; }
 .menu-movil summary::-webkit-details-marker { display: none; }
-.menu-movil nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--margen) 1.5rem; background: #fff; box-shadow: 0 1.5rem 2rem -1rem rgb(14 34 64 / .3); }
-.menu-movil nav a { padding-block: .75rem; font-size: 1.375rem; font-weight: 600; }
+.menu-movil nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--margen) 1.5rem; background: rgba(255, 255, 255, .95); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 1.5rem 2rem -1rem rgba(0, 0, 0, .15); }
+.menu-movil nav a { padding-block: .75rem; font-size: 1.125rem; font-weight: 500; text-decoration: none; color: var(--apple-black); }
 
 /* Portada: Alejandro entra por el borde izquierdo de la pantalla */
 .portada, .contacto { position: relative; isolation: isolate; background: var(--tinta); color: #fff; }
@@ -58,9 +79,10 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @keyframes tejer { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 .retrato { grid-area: 1 / 1; width: min(100%, 44rem); max-height: min(43rem, calc(100svh - 6rem)); object-fit: contain; object-position: left bottom; }
 .portada-texto { grid-area: 1 / 2; align-self: center; max-width: 46rem; padding: 3rem var(--margen) 3rem 1rem; }
-.portada h1 { font-size: clamp(2.6rem, 4.1vw, 4.5rem); }
-.portada-texto p { max-width: 34rem; margin-top: 1.75rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.5; }
-.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2.25rem; }
+.portada h1 { font-size: clamp(2.4rem, 4.2vw, 4.75rem); letter-spacing: -.045em; }
+.portada-texto p { max-width: 34rem; margin-top: 1.75rem; font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.5; color: rgba(255, 255, 255, .85); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2.25rem; }
+.portada .enlace { color: var(--azul-claro); }
 .portada :focus-visible, .contacto :focus-visible { outline-color: #fff; }
 
 /* Colaborar: las rayas de la camisa, más anchas cuanto mayor es la implicación */
@@ -69,11 +91,11 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .franjas { display: flex; min-height: 36rem; }
 .franja { position: relative; flex: 0 0 var(--ancho); overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .1, 1); }
 .franja[open] { flex-grow: 1; }
-.franja-charla { --ancho: 5.5rem; background: #eaf1fb; }
-.franja-consultoria { --ancho: 7rem; background: var(--oxford); }
+.franja-charla { --ancho: 5.5rem; background: var(--apple-off); }
+.franja-consultoria { --ancho: 7rem; background: #e8e8ed; }
 .franja-socio { --ancho: 8.5rem; background: var(--azul); color: #fff; }
-.franja-compra { --ancho: 10rem; background: var(--tinta); color: #fff; position: relative; isolation: isolate; }
-.franja-compra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(90deg, var(--tinta-raya) 0 1.25rem, transparent 1.25rem 2.5rem); }
+.franja-compra { --ancho: 10rem; background: var(--apple-black); color: #fff; position: relative; isolation: isolate; }
+.franja-compra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(90deg, #2a2a2e 0 1.25rem, transparent 1.25rem 2.5rem); }
 .franja summary { display: flex; flex-direction: column; justify-content: center; gap: .25rem; cursor: pointer; list-style: none; }
 .franja summary::-webkit-details-marker { display: none; }
 .franja summary:focus-visible { outline-color: currentColor; outline-offset: -8px; }
@@ -102,20 +124,25 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
   .franja-texto { box-sizing: border-box; width: auto; max-width: 40rem; padding: 0 var(--margen) 2.5rem; }
 }
 
-/* Pequeñas empresas y charlas */
+/* Síntomas en pymes estancadas */
 .atascos, .charlas { padding: var(--aire) var(--margen); }
+.atascos { background: var(--apple-off); }
 .atascos h2 { max-width: 15em; }
 .atascos dl { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.atascos dl div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: .5rem clamp(2rem, 5vw, 5rem); align-items: baseline; }
+.atascos dl div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: .5rem clamp(2rem, 5vw, 5rem); align-items: baseline; padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem); border-bottom: 1px solid var(--apple-line); }
 .atascos dl div + div { margin-top: clamp(2.25rem, 4vw, 3.5rem); }
-.atascos dt { color: var(--azul); font-size: clamp(1.5rem, 3.2vw, 3rem); font-stretch: 112%; font-weight: 650; letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; }
-.atascos dd { max-width: 34rem; font-size: 1.125rem; }
-.charlas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--tinta); color: #fff; }
-.charlas .fija p { max-width: 28rem; margin-top: 1.5rem; }
+.atascos dl div:last-child { border-bottom: none; padding-bottom: 0; }
+.atascos dt { color: var(--apple-black); font-size: clamp(1.4rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+.atascos dd { max-width: 34rem; font-size: 1.0625rem; color: var(--apple-gris); line-height: 1.5; }
+
+/* Charlas: modo oscuro Apple sobre #1d1d1f */
+.charlas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--apple-black); color: #f5f5f7; }
+.charlas h2 { color: #fff; }
+.charlas .fija p { max-width: 28rem; margin-top: 1.5rem; color: #a1a1a6; }
 .charlas .boton { margin-top: 2rem; }
-.charlas li + li { margin-top: 2.5rem; }
-.charlas h3 { font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-stretch: 112%; line-height: 1.12; text-wrap: balance; }
-.charlas li p { max-width: 34rem; margin-top: .6rem; color: var(--oxford); }
+.charlas li + li { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+.charlas h3 { font-size: clamp(1.4rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; color: #fff; }
+.charlas li p { max-width: 34rem; margin-top: .6rem; color: #a1a1a6; }
 .charlas :focus-visible { outline-color: #fff; }
 
 /* Empresas: índice tipográfico editorial */
@@ -123,79 +150,88 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .empresas h2 { max-width: 16em; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cargo { color: var(--gris); }
 .cargo + p { margin-top: 1rem; }
-.indice-empresas { border-top: 1px solid rgba(14, 34, 64, .15); }
-.indice-empresas li { border-bottom: 1px solid rgba(14, 34, 64, .15); }
+.indice-empresas { border-top: 1px solid var(--apple-line); }
+.indice-empresas li { border-bottom: 1px solid var(--apple-line); }
 .empresa-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: baseline; padding: clamp(1.25rem, 2.5vw, 2rem) 0; text-decoration: none; transition: padding-left .4s cubic-bezier(.2, .7, .1, 1), color .25s; }
 .empresa-fila:hover { padding-left: clamp(.5rem, 1.5vw, 1.25rem); color: var(--azul); }
-.empresa-nombre { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 7.5vw, 6.25rem); letter-spacing: -.035em; line-height: 1; font-variation-settings: 'opsz' 144, 'SOFT' 100; }
-.empresa-fila:hover .empresa-nombre { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-style: italic; }
-.empresa-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1.5rem; max-width: 22rem; color: var(--gris); font-size: .9375rem; text-align: right; }
-.empresa-meta span:first-child { color: var(--tinta); font-weight: 600; }
+.empresa-nombre { font-family: var(--sans); font-weight: 600; font-size: clamp(2.4rem, 6.5vw, 5.5rem); letter-spacing: -.045em; line-height: 1; }
+.empresa-fila:hover .empresa-nombre { color: var(--azul); }
+.empresa-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1.5rem; max-width: 22rem; color: var(--apple-gris); font-size: .9375rem; text-align: right; }
+.empresa-meta span:first-child { color: var(--apple-black); font-weight: 500; }
 
-.votum-destacado { margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 4vw, 3rem); }
-.votum-destacado h3 { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.75rem; font-family: var(--sans); font-size: 1.125rem; font-weight: 650; color: var(--gris); letter-spacing: .02em; text-transform: uppercase; }
+/* Card destacado de Votum: tarjeta apple con radio y fondo gris */
+.votum-destacado { margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(2rem, 4vw, 3rem); border-radius: var(--radio-grande); background: var(--apple-off); }
+.votum-destacado h3 { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.75rem; font-family: var(--sans); font-size: .8125rem; font-weight: 600; color: var(--apple-gris); letter-spacing: .04em; text-transform: uppercase; }
 .votum-destacado h3 img { opacity: .8; }
 .votum-destacado dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin-bottom: 1.75rem; }
 .votum-destacado dl div { display: flex; flex-direction: column-reverse; }
-.votum-destacado dd { color: var(--azul); font-size: clamp(2rem, 4.2vw, 3.75rem); font-family: var(--sans); font-stretch: 112%; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
-.votum-destacado dt { max-width: 16rem; color: var(--gris); font-size: .95rem; }
-.votum-destacado > p { max-width: 44rem; margin-bottom: .75rem; }
+.votum-destacado dd { color: var(--apple-black); font-size: clamp(2rem, 4.2vw, 3.75rem); font-family: var(--sans); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.votum-destacado dt { max-width: 16rem; color: var(--apple-gris); font-size: .9375rem; }
+.votum-destacado > p { max-width: 44rem; margin-bottom: .75rem; color: var(--apple-gris); }
 
 /* Trayectoria */
-.trayectoria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--pergamino); }
-.fija { position: sticky; top: 7rem; align-self: start; }
-.trayectoria li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .25rem 1.5rem; }
-.trayectoria li + li { margin-top: 2.75rem; }
-.fecha { color: var(--azul); font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
-.trayectoria p { margin-top: .4rem; max-width: 36rem; }
+.trayectoria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--apple-off); }
+.fija { position: sticky; top: 5rem; align-self: start; }
+.trayectoria li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--apple-line); }
+.trayectoria li + li { margin-top: 2.5rem; }
+.trayectoria li:last-child { border-bottom: none; padding-bottom: 0; }
+.fecha { color: var(--azul); font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.trayectoria h3 { color: var(--apple-black); }
+.trayectoria p { margin-top: .4rem; max-width: 36rem; color: var(--apple-gris); line-height: 1.5; }
 
 /* Fotos opcionales de src/fotos/ */
-.foto-seccion { width: 100%; height: auto; max-height: 55vh; margin-top: 2rem; object-fit: cover; }
+.foto-seccion { width: 100%; height: auto; max-height: 55vh; margin-top: 2rem; object-fit: cover; border-radius: var(--radio-grande); }
 
 /* Sobre mí */
 .sobre { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); padding: var(--aire) var(--margen); }
-.sobre h2 { font-size: clamp(2.4rem, 5vw, 5rem); }
-.sobre p { max-width: 36rem; font-size: 1.1875rem; }
+.sobre h2 { font-size: clamp(2.2rem, 4.6vw, 4.5rem); }
+.sobre p { max-width: 36rem; font-size: 1.125rem; line-height: 1.55; color: var(--apple-gris); }
 .sobre p + p { margin-top: 1.25rem; }
 
-/* Ideas y prensa */
-.ideas { background: var(--pergamino-tenue); }
+/* Ideas en formato card Apple */
+.ideas { background: var(--apple-off); }
 .ideas h2 { max-width: 14em; }
-.ideas ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem clamp(1.5rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-.ideas a, .prensa a { display: block; text-decoration: none; }
-.ideas h3 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
-.ideas p { max-width: 32rem; margin-top: .5rem; }
-.ideas a:hover h3, .prensa a:hover .titular { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.ideas ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ideas a { display: block; padding: clamp(1.5rem, 2.5vw, 2rem); background: #fff; border-radius: var(--radio-grande); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.ideas a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .15); }
+.ideas h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); color: var(--apple-black); }
+.ideas p { max-width: 32rem; margin-top: .65rem; color: var(--apple-gris); font-size: 1rem; }
+
+/* Prensa */
 .prensa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
-.prensa li + li { margin-top: 1.75rem; }
-.medio { display: block; color: var(--gris); }
-.titular { font-size: 1.375rem; font-weight: 600; line-height: 1.35; }
+.prensa a { display: block; padding: 1.25rem 0; text-decoration: none; border-bottom: 1px solid var(--apple-line); }
+.prensa li:first-child a { border-top: 1px solid var(--apple-line); }
+.prensa a:hover .titular { color: var(--azul); }
+.prensa li + li { margin-top: 0; }
+.medio { display: block; color: var(--apple-gris); font-size: .9375rem; margin-bottom: .35rem; }
+.titular { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; color: var(--apple-black); letter-spacing: -.015em; transition: color .2s; }
 
 /* Contacto */
 .contacto { padding: var(--aire) var(--margen); }
-.contacto h2 { font-size: clamp(3rem, 9vw, 8rem); }
-.contacto p { margin-top: 1.25rem; font-size: 1.1875rem; }
-.contacto ul { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-.contacto .directo { margin-top: 2.5rem; font-size: 1.0625rem; line-height: 2; }
-.contacto a { text-underline-offset: .25em; }
-.contacto button { margin-inline: .25rem; padding: .3rem .8rem; border: 1.5px solid #fff; border-radius: 99px; background: none; color: #fff; font: inherit; line-height: 1.4; cursor: pointer; }
-.contacto button:hover { background: #fff; color: var(--tinta); }
-.contacto .aviso { min-height: 1.6em; margin-top: .5rem; font-size: 1.0625rem; }
-.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.75rem var(--margen); color: var(--gris); }
+.contacto h2 { font-size: clamp(2.8rem, 7vw, 6rem); color: #fff; }
+.contacto p { margin-top: 1.25rem; font-size: 1.125rem; max-width: 42rem; color: rgba(255, 255, 255, .85); }
+.contacto ul { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.contacto .directo { margin-top: 2.5rem; font-size: 1rem; line-height: 1.85; color: rgba(255, 255, 255, .85); }
+.contacto .directo a { color: #fff; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: rgba(255, 255, 255, .5); }
+.contacto .directo a:hover { text-decoration-color: #fff; }
+.contacto button { margin-inline: .25rem; padding: .3rem .85rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--pildora); background: transparent; color: #fff; font: inherit; font-size: .875rem; line-height: 1.4; cursor: pointer; transition: background .2s, border-color .2s; }
+.contacto button:hover { background: #fff; color: var(--apple-black); border-color: #fff; }
+.contacto .aviso { min-height: 1.6em; margin-top: .5rem; font-size: .9375rem; color: rgba(255, 255, 255, .7); }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.5rem var(--margen); color: var(--apple-gris); font-size: .8125rem; background: var(--apple-off); border-top: 1px solid var(--apple-line); }
 
 /* Intros: párrafo breve bajo h2 */
-.intro-colaborar, .intro-empresas { max-width: 44rem; margin-top: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); color: var(--gris); font-size: 1.0625rem; }
+.intro-colaborar, .intro-empresas { max-width: 44rem; margin-top: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); color: var(--apple-gris); font-size: 1.0625rem; }
 
-/* Diccionario breve: tipografía editorial, misma serifa que titulares */
-.diccionario { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding: var(--aire) var(--margen); background: #0a1a33; color: #e8eef9; }
-.diccionario .fija { position: sticky; top: 5.5rem; align-self: start; max-width: 22rem; }
+/* Diccionario breve: modo oscuro Apple sobre #1d1d1f */
+.diccionario { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding: var(--aire) var(--margen); background: var(--apple-black); color: #f5f5f7; }
+.diccionario .fija { position: sticky; top: 4.5rem; align-self: start; max-width: 22rem; }
 .diccionario h2 { color: #fff; margin-bottom: 1.25rem; }
-.diccionario .fija > p { color: #a7b4cc; font-size: 1rem; }
+.diccionario .fija > p { color: #a1a1a6; font-size: .9375rem; line-height: 1.5; }
 .diccionario-lista { display: grid; gap: 2.25rem; }
-.diccionario-lista > div { display: grid; gap: .5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.diccionario-lista > div { display: grid; gap: .65rem; padding-bottom: 2.25rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .diccionario-lista > div:last-child { border-bottom: none; padding-bottom: 0; }
-.diccionario-lista dt { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; line-height: 1.15; color: #fff; }
-.diccionario-lista dd { color: #c7d2e5; font-size: 1.0625rem; line-height: 1.55; max-width: 38rem; }
+.diccionario-lista dt { font-family: var(--sans); font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.75rem); letter-spacing: -.025em; line-height: 1.2; color: #fff; }
+.diccionario-lista dd { color: #a1a1a6; font-size: 1.0625rem; line-height: 1.52; max-width: 38rem; }
 
 /* Constelación de marcas: tres logos flotando con parallax ligero */
 .constelacion { position: relative; height: clamp(5rem, 10vw, 8rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); overflow: visible; }
@@ -209,15 +245,15 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
   50% { transform: translateY(-14px); }
 }
 
-/* Cierre narrativo: eco serif del hero, cerrando el loop antes del contacto */
-.cierre { padding: clamp(5rem, 10vw, 8rem) var(--margen); background: var(--pergamino); text-align: center; }
-.cierre p { max-width: 24ch; margin-inline: auto; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.025em; line-height: 1.15; color: var(--tinta); font-variation-settings: 'opsz' 144, 'SOFT' 50; text-wrap: balance; }
+/* Cierre narrativo: tipo splash de Apple antes del contacto */
+.cierre { padding: clamp(5rem, 10vw, 8rem) var(--margen); background: var(--apple-off); text-align: center; }
+.cierre p { max-width: 26ch; margin-inline: auto; font-family: var(--sans); font-weight: 600; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.035em; line-height: 1.08; color: var(--apple-black); text-wrap: balance; }
 
 /* Artículos */
-.articulo header { padding: clamp(3.5rem, 8vw, 7rem) var(--margen); background: var(--oxford); }
-.articulo h1 { max-width: 13em; font-size: clamp(2.4rem, 5vw, 4.75rem); }
-.articulo header p { max-width: 34rem; margin-top: 1.5rem; font-size: 1.3125rem; line-height: 1.45; }
-.articulo .cuerpo { padding: clamp(3rem, 6vw, 5rem) var(--margen) 2rem; font-size: 1.25rem; line-height: 1.65; }
+.articulo header { padding: clamp(3.5rem, 8vw, 7rem) var(--margen); background: var(--apple-off); border-bottom: 1px solid var(--apple-line); }
+.articulo h1 { max-width: 13em; font-size: clamp(2.2rem, 4.6vw, 4.25rem); letter-spacing: -.04em; }
+.articulo header p { max-width: 34rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; color: var(--apple-gris); }
+.articulo .cuerpo { padding: clamp(3rem, 6vw, 5rem) var(--margen) 2rem; font-size: 1.1875rem; line-height: 1.65; }
 .cuerpo p { max-width: 38rem; }
 .cuerpo p + p { margin-top: 1.5rem; }
 .articulo nav { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding: 1rem var(--margen) var(--aire); }
