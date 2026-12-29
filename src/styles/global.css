@@ -5,21 +5,25 @@
   --azul: #1f55a8;
   --azul-raya: #2a63ba;
   --oxford: #c4d8f2;
+  --pergamino: #f1ecd9;
+  --pergamino-tenue: #f7f3e4;
   --blanco: #fff;
   --gris: #4b5a72;
+  --sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --margen: clamp(1.25rem, 5vw, 5rem);
   --aire: clamp(4.5rem, 10vw, 9rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--blanco); color: var(--tinta); font: 400 1.0625rem/1.6 'Mona Sans Variable', system-ui, sans-serif; }
+body { margin: 0; background: var(--blanco); color: var(--tinta); font: 400 1.0625rem/1.6 var(--sans); }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2 { font-stretch: 112%; font-weight: 680; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
-h1 { font-size: clamp(2.6rem, 5.4vw, 5.5rem); }
-h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
+h1, h2 { font-family: var(--serif); font-weight: 560; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; font-variation-settings: 'opsz' 144, 'SOFT' 50; }
+h1 { font-size: clamp(2.8rem, 5.6vw, 5.8rem); }
+h2 { font-size: clamp(2.1rem, 4vw, 3.8rem); }
 h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 2px; }
 ::selection { background: var(--oxford); color: var(--tinta); }
@@ -114,32 +118,31 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .charlas li p { max-width: 34rem; margin-top: .6rem; color: var(--oxford); }
 .charlas :focus-visible { outline-color: #fff; }
 
-/* Empresas */
+/* Empresas: índice tipográfico editorial */
 .empresas, .trayectoria, .ideas, .prensa { padding: var(--aire) var(--margen); }
 .empresas h2 { max-width: 16em; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cargo { color: var(--gris); }
 .cargo + p { margin-top: 1rem; }
-.tela { display: grid; place-items: center; overflow: hidden; }
-.votum { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
-.tela-votum { padding: clamp(1.5rem, 5vw, 4.5rem); background: repeating-linear-gradient(90deg, #a9b8ee 0 .75rem, #bfe6ee .75rem 1.5rem, #cdbdf5 1.5rem 2.25rem, #dcebf7 2.25rem 3rem); }
-.votum h3 { display: flex; align-items: center; gap: .75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
-.votum-texto > p { max-width: 34rem; }
-.votum-texto > p:not(.cargo) { margin-top: 1rem; }
-.votum .enlace { margin-top: .75rem; }
-.votum dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
-.votum dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.votum dd { color: var(--azul); font-size: clamp(2rem, 4.2vw, 3.75rem); font-stretch: 112%; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
-.votum dt { max-width: 16rem; }
-.pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 4vw, 4rem); margin-top: var(--aire); }
-.pareja .tela { height: clamp(14rem, 26vw, 24rem); margin-bottom: 1.5rem; }
-.pareja p { max-width: 34rem; }
-.pareja .enlace { margin-top: .5rem; }
-.tela-rumm { background: repeating-linear-gradient(90deg, #0b0b0b 0 4.5rem, #fff 4.5rem 5rem, #d9403c 5rem 5.75rem, #fff 5.75rem 6.25rem); }
-.tela-marchigiano { background: repeating-linear-gradient(90deg, #42472e 0 3rem, #f1ecd9 3rem 6rem); }
-.etiqueta { display: grid; place-items: center; width: min(74%, 21rem); aspect-ratio: 3; padding: 1.25rem 1.75rem; background: #fff; }
+.indice-empresas { border-top: 1px solid rgba(14, 34, 64, .15); }
+.indice-empresas li { border-bottom: 1px solid rgba(14, 34, 64, .15); }
+.empresa-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: baseline; padding: clamp(1.25rem, 2.5vw, 2rem) 0; text-decoration: none; transition: padding-left .4s cubic-bezier(.2, .7, .1, 1), color .25s; }
+.empresa-fila:hover { padding-left: clamp(.5rem, 1.5vw, 1.25rem); color: var(--azul); }
+.empresa-nombre { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 7.5vw, 6.25rem); letter-spacing: -.035em; line-height: 1; font-variation-settings: 'opsz' 144, 'SOFT' 100; }
+.empresa-fila:hover .empresa-nombre { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-style: italic; }
+.empresa-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1.5rem; max-width: 22rem; color: var(--gris); font-size: .9375rem; text-align: right; }
+.empresa-meta span:first-child { color: var(--tinta); font-weight: 600; }
+
+.votum-destacado { margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 4vw, 3rem); }
+.votum-destacado h3 { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.75rem; font-family: var(--sans); font-size: 1.125rem; font-weight: 650; color: var(--gris); letter-spacing: .02em; text-transform: uppercase; }
+.votum-destacado h3 img { opacity: .8; }
+.votum-destacado dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin-bottom: 1.75rem; }
+.votum-destacado dl div { display: flex; flex-direction: column-reverse; }
+.votum-destacado dd { color: var(--azul); font-size: clamp(2rem, 4.2vw, 3.75rem); font-family: var(--sans); font-stretch: 112%; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.votum-destacado dt { max-width: 16rem; color: var(--gris); font-size: .95rem; }
+.votum-destacado > p { max-width: 44rem; margin-bottom: .75rem; }
 
 /* Trayectoria */
-.trayectoria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: #eaf1fb; }
+.trayectoria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); background: var(--pergamino); }
 .fija { position: sticky; top: 7rem; align-self: start; }
 .trayectoria li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .25rem 1.5rem; }
 .trayectoria li + li { margin-top: 2.75rem; }
@@ -156,7 +159,7 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 .sobre p + p { margin-top: 1.25rem; }
 
 /* Ideas y prensa */
-.ideas { background: var(--oxford); }
+.ideas { background: var(--pergamino-tenue); }
 .ideas h2 { max-width: 14em; }
 .ideas ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem clamp(1.5rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .ideas a, .prensa a { display: block; text-decoration: none; }
@@ -193,14 +196,16 @@ h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -
 @media (max-width: 60rem) {
   .cabecera > nav, .cabecera > .boton { display: none; }
   .menu-movil { display: block; }
-  .votum, .trayectoria, .charlas, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
+  .trayectoria, .charlas, .sobre, .prensa { grid-template-columns: minmax(0, 1fr); }
   .fija { position: static; }
+  .empresa-fila { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .empresa-meta { justify-content: flex-start; text-align: left; max-width: none; }
 }
 @media (max-width: 45rem) {
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .portada-texto { grid-area: 1 / 1; padding: 2.75rem var(--margen) 2rem; }
   .retrato { grid-area: 2 / 1; width: 92%; max-height: none; }
-  .pareja, .atascos dl div, .ideas ul, .votum dl { grid-template-columns: minmax(0, 1fr); }
+  .atascos dl div, .ideas ul, .votum-destacado dl { grid-template-columns: minmax(0, 1fr); }
   .trayectoria li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

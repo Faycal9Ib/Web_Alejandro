@@ -66,36 +66,39 @@ const correo = ({ asunto, guion }) =>
   <section id="empresas" class="empresas" aria-labelledby="t-empresas">
     <h2 id="t-empresas">Lo que aconsejo lo pongo a prueba en mis empresas</h2>
 
-    <article class="votum">
-      <div class="tela tela-votum">
-        <img class="foto" src="/img/cronidol.webp" width="750" height="595" loading="lazy"
-          alt="Envases, folletos y cartel de Cronidol sobre una mesa de la oficina de Votum Labs" />
-      </div>
-      <div class="votum-texto">
-        <h3><img src="/img/votum.svg" alt="" width="34" height="40" />Votum Labs</h3>
-        <p class="cargo">{votum.cargo}</p>
-        <p>{votum.texto}</p>
-        <p>Sus marcas: {votum.marcas.slice(0, -1).join(', ')} y {votum.marcas.at(-1)}.</p>
-        <a class="enlace" href={votum.url}>Visitar Votum Labs</a>
-      </div>
+    <ol class="indice-empresas" aria-label="Empresas que Alejandro ha fundado">
+      <li>
+        <a class="empresa-fila" href={votum.url}>
+          <span class="empresa-nombre">Votum Labs</span>
+          <span class="empresa-meta">
+            <span>CEO y cofundador</span>
+            <span>Laboratorio biotecnológico</span>
+            <span>Desde 2021</span>
+          </span>
+        </a>
+      </li>
+      {otras.map((e) => (
+        <li>
+          <a class="empresa-fila" href={e.url}>
+            <span class="empresa-nombre">{e.nombre}</span>
+            <span class="empresa-meta">
+              <span>{e.cargo}</span>
+              <span>{e.texto.split('.')[0]}</span>
+              <span>{e.id === 'rumm' ? 'Desde 2024' : 'Desde 2023'}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="votum-destacado">
+      <h3><img src="/img/votum.svg" alt="" width="28" height="33" />Datos clave de Votum Labs</h3>
       <dl>
         {votum.datos.map(([cifra, texto]) => <div><dt>{texto}</dt><dd>{cifra}</dd></div>)}
       </dl>
-    </article>
-
-    <div class="pareja">
-      {otras.map((e) => (
-        <article>
-          <div class={`tela tela-${e.id}`}>
-            <span class="etiqueta"><img src={e.logo} width={e.ancho} height={e.alto} loading="lazy" alt="" /></span>
-          </div>
-          <h3>{e.nombre}</h3>
-          <p class="cargo">{e.cargo}</p>
-          <p>{e.texto}</p>
-          <a class="enlace" href={e.url}>Visitar {e.nombre}</a>
-        </article>
-      ))}
-    </div>
+      <p>{votum.texto} Sus marcas: {votum.marcas.slice(0, -1).join(', ')} y {votum.marcas.at(-1)}.</p>
+      <a class="enlace" href={votum.url}>Más sobre Votum Labs</a>
+    </aside>
   </section>
 
   <section id="trayectoria" class="trayectoria" aria-labelledby="t-trayectoria">
